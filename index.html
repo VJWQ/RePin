@@ -17,15 +17,16 @@
 <style>
 /* Layout: one left-aligned column (max 1040px). The E -> I -> P -> D chain from the paper and the demo video is the
    recurring device: it sits under the title and each task card hangs below the link of the chain it tests. */
-/* Palette E (owner 2026-11-30): white ground; the only colours are the four chain nodes. Each task wears the tint of
-   the node it answers (the same tints as the paper's tables). One light look for every viewer: no dark variant
-   (owner: the dark version is not wanted), so every colour is set explicitly here. */
+/* Palette (owner 2026-12-02: back to the original ground): the warm off-white of the demo video with white panels;
+   the only colours are the four chain nodes, used as top rules on cards and as tints inside panels. One light look
+   for every viewer: no dark variant (owner: the dark version is not wanted), so every colour is set explicitly. */
 :root {
   color-scheme: light;
-  --bg: #FFFFFF; --panel: #FFFFFF; --soft: #F5F6F8; --ink: #14161A; --ink2: #555A63; --line: #E0E3E8; --plate: #FFFFFF;
-  --e: #5C913B; --i: #3B88C3; --p: #DD2E44; --d: #F4900C; --chip: #ECEEF1; --ok: #1E8A4C; --bad: #C0392B;
+  --bg: #F4F3EF; --panel: #FFFFFF; --soft: #F4F3EF; --ink: #1E1E1E; --ink2: #55585E; --line: #DAD7D0; --plate: #FFFFFF;
+  --e: #5C913B; --i: #3B88C3; --p: #DD2E44; --d: #F4900C; --chip: #E9E7E0; --ok: #197A42; --bad: #C0392B;
   --e-tint: #F0F5ED; --i-tint: #EDF4FA; --p-tint: #FCEEF0; --d-tint: #FEF3E7;
   --e-edge: #CBDCC0; --i-edge: #C0D9EC; --p-edge: #F5C0C7; --d-edge: #FBD4A8;
+  --e-ink: #3F7326; --i-ink: #2A6CA3; --p-ink: #C2233A; --d-ink: #A85A00;
   --display: "Outfit", "Avenir Next", "Century Gothic", "Segoe UI", sans-serif;
   --body: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -37,9 +38,11 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
   display: flex; flex-direction: column; gap: 60px; }
 section { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-h2 { font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em; }
-p { margin: 0; max-width: 68ch; }
+h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+section[id]:not(.hero) { border-top: 2px solid var(--ink); padding-top: 24px; }
+p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 a { color: inherit; }
+.ce, .ci, .cp, .cd { font-weight: 600; } .ce { color: var(--e-ink); } .ci { color: var(--i-ink); } .cp { color: var(--p-ink); } .cd { color: var(--d-ink); }
 a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--i); outline-offset: 3px; }
 
 /* Hero */
@@ -61,20 +64,25 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
   border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg); }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn.soon { border-style: dashed; border-color: var(--line); background: transparent; color: var(--ink2); cursor: default; }
-.btn small { font-family: var(--mono); font-weight: 400; font-size: 0.72rem; margin-left: 6px; }
-.lede { font-size: 1.22rem; line-height: 1.5; max-width: 56ch; }
-.lede q { font-style: italic; }
+.btn small { font-family: var(--mono); font-weight: 400; font-size: 0.8rem; margin-left: 6px; }
+.lede { display: flex; flex-direction: column; gap: 10px; }
+.lede q { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.3; }
+.lede p { font-size: 1.1rem; line-height: 1.55; max-width: 58ch; }
 
 /* Chain and tasks */
 .chain { display: flex; align-items: flex-start; gap: 0; }
 .node { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; width: 64px; }
 .node b { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff;
   font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
-.node span { font-size: 0.8rem; color: var(--ink2); text-align: center; line-height: 1.2; }
+.node span { font-size: 0.85rem; color: var(--ink2); text-align: center; line-height: 1.2; }
 .node.e b { background: var(--e); } .node.i b { background: var(--i); } .node.p b { background: var(--p); } .node.d b { background: var(--d); }
 .hop { flex: 1 1 0; min-width: 18px; height: 44px; display: flex; align-items: center; }
 .hop::before { content: ""; flex: 1; height: 2px; background: var(--ink2); }
 .hop::after { content: ""; border-left: 9px solid var(--ink2); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.hop { position: relative; }
+.hopemo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; padding: 0 9px; background: var(--bg); }
+.hopemo .emo { width: 28px; height: 28px; }
+.emo { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: 0 0 auto; }
 .tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .task { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--line); border-radius: 6px;
   padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -82,12 +90,12 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .task.pt { background: var(--p-tint); border-color: var(--p-edge); border-top-color: var(--p); }
 .task.de { background: var(--d-tint); border-color: var(--d-edge); border-top-color: var(--d); }
 .task blockquote { border-left-color: rgba(20, 22, 26, 0.2); }
-.task .hopname { font-family: var(--mono); font-size: 0.78rem; color: var(--ink2); letter-spacing: 0.04em; }
-.task h3 { font-size: 1.22rem; font-weight: 600; }
+.task .hopname { font-family: var(--mono); font-size: 0.82rem; color: var(--ink2); letter-spacing: 0.04em; }
+.task h3 { font-size: 1.22rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .task .when { font-size: 0.9rem; color: var(--ink2); }
 .task blockquote { margin: 0; font-style: italic; font-size: 0.98rem; line-height: 1.45; padding-left: 12px; border-left: 2px solid var(--line); }
-.task dl { margin: auto 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 0.88rem; }
-.task dt { color: var(--ink2); } .task dd { margin: 0; }
+.task .meta { margin-top: auto; padding-top: 4px; font-size: 0.88rem; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.task.id h3 { color: var(--i-ink); } .task.pt h3 { color: var(--p-ink); } .task.de h3 { color: var(--d-ink); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 /* Figures taken from the paper keep their white ground in both themes */
@@ -103,8 +111,11 @@ video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; back
 .facts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .facts b { font-family: var(--display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .facts span { font-size: 0.86rem; color: var(--ink2); line-height: 1.35; }
-.pairs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; max-width: 880px; }
-.pairs li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 0.97rem; }
+.pairs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 24px; }
+.pairs li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 0.9rem; line-height: 1.4; color: var(--ink2); }
+.pairs strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--ink); margin-bottom: 1px; }
+.pairs .ci, .pairs .cp, .pairs .cd { display: inline; }
+@media (max-width: 900px) { .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pairs code { font-family: var(--mono); font-size: 0.95rem; font-style: italic; background: var(--chip); border-radius: 4px; height: 28px; display: grid; place-items: center; }
 .findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 36px; }
 .finding { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-top: 14px; border-top: 2px solid var(--ink); }
@@ -113,7 +124,7 @@ video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; back
 .finding p { font-size: 0.97rem; }
 .abstract p { font-size: 1rem; max-width: 76ch; }
 .finding.pt { border-top-color: var(--p); } .finding.de { border-top-color: var(--d); }
-pre { margin: 0; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow-x: auto;
+pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow-x: auto;
   font-family: var(--mono); font-size: 0.86rem; line-height: 1.5; }
 .bibhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 button.copy { font-family: var(--display); font-weight: 600; font-size: 0.9rem; padding: 7px 14px; border-radius: 999px;
@@ -143,21 +154,24 @@ section[id] { scroll-margin-top: 64px; }
 .quiz.id { background: var(--i-tint); border-color: var(--i-edge); border-top-color: var(--i); }
 .quiz.pt { background: var(--p-tint); border-color: var(--p-edge); border-top-color: var(--p); }
 .quiz.de { background: var(--d-tint); border-color: var(--d-edge); border-top-color: var(--d); }
-.quiz .opt { background: #FFFFFF; }
+.quiz .opt { background: var(--panel); }
+.tab i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.tab.id i { background: var(--i); } .tab.pt i { background: var(--p); } .tab.de i { background: var(--d); }
 .quiz .reveal { border-top-color: rgba(20, 22, 26, 0.14); }
 .quiz .reveal th, .quiz .reveal td { border-bottom-color: rgba(20, 22, 26, 0.14); }
-.quiz .kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-.quiz .kicker b { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
-.quiz .kicker span { font-family: var(--mono); font-size: 0.78rem; color: var(--ink2); }
-.quiz .seen { font-size: 0.9rem; color: var(--ink2); }
-.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 720px; }
-.moments.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 900px; }
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 840px; }
 .moment { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .moment img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+.clip { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; overflow: hidden; }
+.clip video { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--chip); }
+.clip::before { content: ""; position: absolute; left: 8px; bottom: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(20, 22, 26, 0.72); }
+.clip::after { content: ""; position: absolute; left: 18px; bottom: 15px; border-left: 9px solid #FFFFFF; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.moment.on .clip::before, .moment.on .clip::after { display: none; }
+.moment.on .clip { box-shadow: 0 0 0 3px var(--ink); }
 .moment figcaption { font-size: 0.86rem; line-height: 1.35; }
 .moment figcaption b { font-family: var(--mono); font-weight: 500; margin-right: 6px; }
 .quiz .q { font-family: var(--display); font-weight: 600; font-size: 1.22rem; line-height: 1.35; max-width: 46ch; }
-.opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+.opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 840px; }
 .opt { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 6px; cursor: pointer; text-align: left;
   border: 2px solid var(--line); background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 0.9rem; min-width: 0; }
 .opt img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; background: var(--chip); }
@@ -168,57 +182,57 @@ section[id] { scroll-margin-top: 64px; }
 .opt[disabled] { cursor: default; }
 .opt.right { border-color: var(--ok); }
 .opt.wrong { border-color: var(--bad); }
-.opt .mark { font-family: var(--display); font-weight: 600; font-size: 0.82rem; }
+.opt .mark { font-family: var(--body); font-weight: 600; font-size: 0.85rem; }
 .opt.right .mark { color: var(--ok); } .opt.wrong .mark { color: var(--bad); }
 .quiz .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .quiz .actions button { font-family: var(--display); font-weight: 600; font-size: 0.9rem; padding: 7px 14px; border-radius: 999px;
   border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
 .quiz .actions span { font-size: 0.88rem; color: var(--ink2); }
 .reveal { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
-.reveal .verdict { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
-.reveal .verdict.ok { color: var(--ok); } .reveal .verdict.no { color: var(--bad); }
-.reveal p { font-size: 0.97rem; }
 .reveal .tablewrap { overflow-x: auto; }
 .reveal table { border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
 .reveal th, .reveal td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.reveal th { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; color: var(--ink2); }
+.reveal th { font-family: var(--mono); font-weight: 500; font-size: 0.82rem; color: var(--ink2); }
 .reveal td.ok { color: var(--ok); font-weight: 600; } .reveal td.no { color: var(--bad); font-weight: 600; }
 
 /* Follow one bowl: the picture, the answers at three query times, and a timeline that drives both */
 .subhead { font-size: 1.25rem; font-weight: 600; margin-top: 16px; }
-.st { border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.st { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .st-top { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 22px; align-items: start; }
 .st-frame { margin: 0; position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .st-frame img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; background: var(--soft); }
-.st-tag { position: absolute; top: 8px; left: 8px; font-family: var(--display); font-weight: 600; font-size: 0.8rem; padding: 3px 10px;
-  border-radius: 999px; color: #FFFFFF; background: var(--ink); }
-.st-tag.e { background: var(--e); } .st-tag.p { background: var(--p); }
+.st-tag { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 7px; font-family: var(--body); font-weight: 600;
+  font-size: 0.85rem; line-height: 1.3; padding: 4px 11px; border-radius: 999px; color: #FFFFFF; background: var(--ink); }
+.st-tag.e::before, .st-tag.p::before { content: ""; width: 9px; height: 9px; border-radius: 50%; }
+.st-tag.e::before { background: var(--e); } .st-tag.p::before { background: var(--p); }
 .st-frame figcaption { font-size: 0.92rem; line-height: 1.4; min-height: 2.8em; }
 .st-frame figcaption b { font-family: var(--mono); font-weight: 500; margin-right: 8px; }
 .st-ans { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; min-width: 0; }
-.st-corner { font-size: 0.8rem; color: var(--ink2); align-self: end; }
+.st-corner { font-size: 0.85rem; color: var(--ink2); align-self: end; }
 .st-col { display: flex; flex-direction: column; gap: 1px; padding: 0 2px 4px; border-bottom: 2px solid var(--ink); }
 .st-col b { font-family: var(--mono); font-weight: 500; font-size: 1rem; }
-.st-col span { font-size: 0.78rem; color: var(--ink2); line-height: 1.25; }
+.st-col span { font-size: 0.82rem; color: var(--ink2); line-height: 1.25; }
 .st-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; line-height: 1.3; padding-block: 4px; }
 .st-row i { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #FFFFFF;
-  font-family: var(--display); font-style: normal; font-weight: 700; font-size: 0.78rem; }
+  font-family: var(--display); font-style: normal; font-weight: 700; font-size: 0.85rem; }
 .st-row.i i { background: var(--i); } .st-row.p i { background: var(--p); } .st-row.d i { background: var(--d); }
 .st-cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 10px; border-radius: 5px; min-width: 0;
-  border: 1px solid var(--line); background: var(--bg); transition: opacity 0.35s ease, box-shadow 0.35s ease; }
+  border: 1px solid var(--line); background: var(--panel); transition: opacity 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
 .st-cell b { font-family: var(--display); font-weight: 600; font-size: 0.98rem; line-height: 1.2; }
-.st-cell small { font-size: 0.72rem; color: var(--ink2); }
+.st-cell small { font-size: 0.8rem; color: var(--ink2); }
 .st-cell img { width: 54px; height: 54px; border-radius: 3px; object-fit: cover; display: block; }
 .st-cell.i { border-color: var(--i-edge); } .st-cell.p { border-color: var(--p-edge); } .st-cell.d { border-color: var(--d-edge); }
 .st-cell.p.changed { background: var(--p-tint); } .st-cell.d.changed { background: var(--d-tint); }
 .st-cell.changed small { color: var(--ink); font-weight: 600; }
-.st-col, .st-cell { transition: opacity 0.35s ease, box-shadow 0.35s ease; }
+.st-col { transition: opacity 0.35s ease; }
 .st .off { opacity: 0.13; }
-.st-cell.now { box-shadow: 0 0 0 2px var(--ink); }
+.st-cell.i.now { border-color: var(--i); box-shadow: 0 0 0 1px var(--i); }
+.st-cell.p.now { border-color: var(--p); box-shadow: 0 0 0 1px var(--p); }
+.st-cell.d.now { border-color: var(--d); box-shadow: 0 0 0 1px var(--d); }
 .st-line { position: relative; display: flex; flex-direction: column; gap: 6px; }
-.st-bands { position: relative; height: 26px; }
+.st-bands { position: relative; height: 26px; overflow: hidden; }
 .st-bands .b { position: absolute; top: 0; bottom: 0; left: calc((var(--a) + 0.5) / 6 * 100%); width: calc((var(--b) - var(--a)) / 6 * 100%);
-  display: flex; align-items: center; justify-content: flex-start; padding-left: 8px; font-size: 0.76rem; white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center; justify-content: flex-start; padding-left: 8px; font-size: 0.8rem; white-space: nowrap; overflow: hidden;
   border: 1px solid transparent; }
 .st-bands .use { background: var(--e-tint); border-color: var(--e-edge); }
 .st-bands .counter { background: var(--p-tint); border-color: var(--p-edge); }
@@ -230,8 +244,8 @@ section[id] { scroll-margin-top: 64px; }
   color: var(--ink); font-family: var(--body); min-width: 0; border-radius: 4px; }
 .st-stop i { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--bg); }
 .st-stop.e i { background: var(--e); border-color: var(--e); } .st-stop.p i { background: var(--p); border-color: var(--p); }
-.st-stop b { font-family: var(--mono); font-weight: 500; font-size: 0.8rem; }
-.st-stop span { font-size: 0.74rem; color: var(--ink2); }
+.st-stop b { font-family: var(--mono); font-weight: 500; font-size: 0.85rem; }
+.st-stop span { font-size: 0.8rem; color: var(--ink2); }
 .st-stop[aria-current="true"] b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .st-stop[aria-current="true"] i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
 .st-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -245,12 +259,12 @@ section[id] { scroll-margin-top: 64px; }
   .st-ans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .st-corner { grid-column: 1 / -1; }
   .st-row { grid-column: 1 / -1; padding-top: 8px; }
-  .st-bands .b { font-size: 0.66rem; }
+  .st-bands .b { font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) { .st-cell, .st-col, .st-curtain { transition: none; } }
 
 /* How one question is built: four steps, one panel at a time */
-.bd { border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.bd { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
 .bd-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--soft); }
 .bd-steps button { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-right: 1px solid var(--line); background: transparent;
   color: var(--ink2); font-family: var(--display); font-weight: 500; font-size: 0.95rem; text-align: left; cursor: pointer; min-width: 0; }
@@ -261,14 +275,16 @@ section[id] { scroll-margin-top: 64px; }
 .bd-steps button[aria-selected="true"] i { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .bd-steps button.done i { background: var(--chip); border-color: var(--chip); color: var(--ink); }
 .bd-panel { padding: 22px; display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 24px; align-items: start; min-height: 330px; }
-.bd-panel[data-p="1"], .bd-panel[data-p="2"], .bd-panel[data-p="3"] { grid-template-columns: minmax(0, 1fr); }
-.bd-shot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.bd-shot img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
-.bd-shot figcaption { font-size: 0.9rem; font-style: italic; } .bd-shot figcaption b { font-family: var(--mono); font-style: normal; font-weight: 500; margin-right: 8px; }
-.bd-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.bd-src { margin: 0; display: flex; flex-direction: column; }
-.bd-src div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 4px 18px; padding-block: 10px; border-top: 1px solid var(--line); }
-.bd-src dt { font-family: var(--display); font-weight: 600; } .bd-src dd { margin: 0; color: var(--ink2); } .bd-src dd b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bd-panel { grid-template-columns: minmax(0, 1fr); }
+.bd-src { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.bd-src .w4 { grid-column: span 4; } .bd-src .w3 { grid-column: span 3; } .bd-src .w2 { grid-column: span 2; }
+.bd-block h4 em { margin-left: auto; font-family: var(--body); font-style: normal; font-weight: 400; font-size: 0.88rem; color: var(--ink2); white-space: nowrap; }
+.bd-block h4 em b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bd-frames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bd-frames img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+.bd-pic { flex: 1; display: grid; place-items: center; min-height: 96px; }
+.bd-pic img { display: block; max-width: 100%; width: auto; height: auto; max-height: 120px; }
+.bd-icons { display: block; width: 100%; max-width: 300px; height: auto; }
 .bd-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .bd-block { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 6px; background: var(--soft); min-width: 0; }
 .bd-block.id { background: var(--i-tint); } .bd-block.pt { background: var(--p-tint); } .bd-block.de { background: var(--d-tint); }
@@ -276,9 +292,45 @@ section[id] { scroll-margin-top: 64px; }
 .bd-block p, .bd-block li { font-size: 0.9rem; line-height: 1.45; }
 .bd-block ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; }
 .n { flex: 0 0 auto; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #FFFFFF; font-family: var(--display);
-  font-style: normal; font-weight: 700; font-size: 0.72rem; vertical-align: middle; margin-right: 6px; }
+  font-style: normal; font-weight: 700; font-size: 0.8rem; vertical-align: middle; margin-right: 6px; }
 .n.e { background: var(--e); } .n.i { background: var(--i); } .n.p { background: var(--p); } .n.d { background: var(--d); }
 .bd-block h4 .n { margin-right: 0; }
+.bd-block.id h4 { color: var(--i-ink); } .bd-block.pt h4 { color: var(--p-ink); } .bd-block.de h4 { color: var(--d-ink); }
+.bd-block p { color: var(--ink2); } .bd-block p.bd-quote { color: var(--ink); }
+.bd-block h4 em .emo, .bd-row > .emo, .bd-who .emo, .bd-key .emo { width: 22px; height: 22px; vertical-align: -5px; }
+.bd-svg { display: block; width: 100%; height: auto; }
+.bd-svg text { font-family: var(--body); font-size: 12.5px; fill: var(--ink2); } .bd-svg text.k { fill: var(--ink); font-weight: 600; }
+.bd-tracks { max-width: 462px; }
+.bd-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bd-row + .bd-quote { margin-left: 32px; }
+.bd-brace { align-self: stretch; flex: 0 0 auto; width: 7px; border: 1.5px solid var(--ink2); border-left: 0; border-radius: 0 3px 3px 0; }
+.bd-one { font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.bd-fields .src { background: var(--e-tint); border-color: var(--e-edge); }
+.bd-ticks { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.9rem; }
+.bd-ticks span::before, .bd-dials .yes::before { content: '\2713'; margin-right: 4px; font-weight: 700; color: var(--ok); }
+.bd-dials .no::before { content: '\2715'; margin-right: 4px; font-weight: 700; color: var(--bad); }
+.bd-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.9rem; color: var(--ink2); } .bd-legend b { color: var(--ink); }
+.bd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; flex: 0 0 auto; width: 15px; height: 15px; border-radius: 3px; border: 1.5px solid #B8283C; }
+.sw.x { background: #F9D9DD; } .sw.y { background: #F1ABB4; }
+.bd-when { display: grid; grid-template-columns: minmax(0, 1fr) 214px; gap: 18px; align-items: center; }
+.bd-band { max-width: 392px; }
+.bd-oov { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-left: 18px; border-left: 1px solid var(--line); font-size: 0.9rem; }
+.bd-oov b { white-space: nowrap; } .bd-oov .bd-who { font-size: 0.84rem; gap: 2px 4px; } .bd-oov .bd-who .emo { width: 20px; height: 20px; }
+.bd-oov-pic { width: 136px; height: auto; display: block; }
+.bd-who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 0.88rem; color: var(--ink2); } .bd-who i { font-style: normal; } .bd-who > span { white-space: nowrap; margin-right: 10px; }
+.bd-cap { font-size: 0.86rem !important; }
+.bd-prio { list-style: none; margin: 0; padding: 0; counter-reset: prio; display: flex; flex-direction: column; }
+.bd-prio li { counter-increment: prio; display: flex; align-items: center; gap: 8px; min-height: 30px; font-size: 0.9rem; color: var(--ink2); }
+.bd-prio li + li { border-top: 1px solid rgba(30, 30, 30, 0.1); }
+.bd-prio li::before { content: counter(prio); flex: 0 0 auto; width: 1.1em; font-family: var(--display); font-weight: 600; color: var(--ink); }
+.bd-prio b { color: var(--ink); font-weight: 600; }
+.bd-prio .ic { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: #6F7278; }
+.ico { display: block; flex: 0 0 auto; }
+.bd-dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bd-dials figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bd-dials svg { width: 100%; max-width: 132px; height: auto; display: block; } .bd-dials text { font-family: var(--body); font-size: 12px; fill: var(--ink2); }
+.bd-dials figcaption { font-size: 0.86rem; color: var(--ink2); text-align: center; }
 .bd-merge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.86rem; }
 .bd-merge span { font-family: var(--mono); padding: 2px 8px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
 .bd-merge em { font-style: normal; font-weight: 600; padding: 2px 10px; border-radius: 4px; background: var(--i); color: #FFFFFF; }
@@ -287,19 +339,32 @@ section[id] { scroll-margin-top: 64px; }
 .bd-fields { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; color: var(--ink2); }
 .bd-fields span { padding: 2px 8px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); } .bd-fields b { color: var(--ink); }
 .bd-quote { font-family: var(--display); font-weight: 600; font-size: 1rem !important; padding-left: 10px; border-left: 3px solid var(--e); }
-.bd-rest { display: grid; grid-template-columns: 2fr 3fr; height: 28px; font-size: 0.8rem; }
+.bd-rest { display: grid; grid-template-columns: 2fr 3fr; height: 28px; font-size: 0.82rem; }
 .bd-rest span { display: flex; align-items: center; padding-left: 8px; border: 1px solid var(--p-edge); background: var(--p-tint); }
 .bd-rest .y { background: var(--p-edge); border-color: var(--p); }
 .bd-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .bd-thumbs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; border: 2px solid transparent; }
 .bd-thumbs.wide img { aspect-ratio: 4 / 3; }
 .bd-thumbs img.hit { border-color: var(--ink); }
+.bd-thumbs figure { margin: 0; position: relative; } .bd-thumbs figure.hit img { border-color: var(--p); }
+.bd-thumbs figcaption { position: absolute; left: 5px; top: 5px; min-width: 18px; padding: 0 4px; border-radius: 3px; background: var(--ink); color: #FFFFFF; font-size: 0.8rem; line-height: 18px; text-align: center; }
 .bd-dial { width: 132px; height: 132px; align-self: center; }
-.bd-refs { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+.bd-refwrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; align-items: start; }
+.bd-refs { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.bd-refs p { font-size: 0.9rem; color: var(--ink2); }
+.bd-refs th .emo { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
+.bd-refs tr.pic td:first-child { padding-block: 5px; } .bd-refs tr.pic img { width: 46px; height: 46px; object-fit: cover; border-radius: 3px; vertical-align: middle; margin-left: 12px; }
+.bd-total { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 6px; background: var(--ink); color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.bd-total h4 { margin: 0 0 2px; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.bd-total .row { display: flex; align-items: baseline; gap: 8px; } .bd-total .row .emo { width: 22px; height: 22px; align-self: center; }
+.bd-total .row b { font-family: var(--display); font-weight: 600; font-size: 1.35rem; } .bd-total .row span { color: #C9CBCF; font-size: 0.95rem; }
+.bd-total .ti { color: #9CC6E8; } .bd-total .tp { color: #F6A6B0; } .bd-total .td { color: #FBC37A; }
+.bd-total .tot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.28); }
+.bd-total .tot span { color: #C9CBCF; font-size: 0.9rem; line-height: 1.3; } .bd-total .tot b { font-family: var(--display); font-weight: 600; font-size: 1.5rem; }
 .bd-refs table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .bd-refs th, .bd-refs td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: center; }
 .bd-refs th:first-child, .bd-refs td:first-child { text-align: left; }
-.bd-refs th { font-family: var(--display); font-weight: 600; font-size: 0.85rem; color: var(--ink2); }
+.bd-refs th { font-family: var(--body); font-weight: 600; font-size: 0.85rem; color: var(--ink2); }
 .bd-refs tfoot td { font-family: var(--display); font-weight: 600; border-bottom: 0; font-variant-numeric: tabular-nums; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
 .dot.i { background: var(--i); } .dot.p { background: var(--p); } .dot.d { background: var(--d); }
@@ -311,17 +376,22 @@ section[id] { scroll-margin-top: 64px; }
 .bd-ctl button { font-family: var(--display); font-weight: 600; font-size: 0.9rem; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--ink);
   background: var(--ink); color: var(--bg); cursor: pointer; }
 .bd-ctl span { font-size: 0.85rem; color: var(--ink2); }
+.bd-ctl { flex-wrap: wrap; row-gap: 8px; }
+.bd-ctl .bd-key { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; } .bd-key .emo + .emo, .bd-key .emo:nth-of-type(2) { margin-left: 10px; }
 .bd-panel.on .bd-in { animation: bd-rise 0.45s ease both; animation-delay: calc(var(--k, 0) * 170ms); }
 @keyframes bd-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bd-panel.on .bd-in { animation: none; } }
 
 /* Findings: each claim sits next to the chart that shows it */
-.fx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 40px; align-items: start; padding-top: 22px; border-top: 2px solid var(--ink); }
-.fx.pt { border-top-color: var(--p); } .fx.de { border-top-color: var(--d); }
+.fx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 40px; align-items: start; padding-top: 22px; border-top: 1px solid var(--line); }
 .fx-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.fx-num { font-family: var(--display); font-weight: 600; font-size: 1.7rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.fx-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-family: var(--display); font-weight: 600; font-size: 2.3rem; line-height: 1.1;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.fx-num small { font-family: var(--body); font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--ink2); }
 .fx-text h3 { font-size: 1.12rem; font-weight: 600; }
-.fx-text p { font-size: 0.98rem; }
+.fx-text p { font-size: 0.98rem; } .fx-text p b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.fx.pt .fx-num { color: var(--p-ink); } .fx.de .fx-num { color: var(--d-ink); }
+.fx-text a { color: var(--ink2); font-size: 0.92rem; }
 .fx-viz { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .chart { width: 100%; min-width: 0; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -345,8 +415,9 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   .bd-steps button span { display: none; } .bd-steps button { justify-content: center; }
   .bd-panel { grid-template-columns: minmax(0, 1fr); padding: 14px; min-height: 0; }
   .bd-three { grid-template-columns: minmax(0, 1fr); }
-  .bd-shot { max-width: 260px; }
-  .bd-src div { grid-template-columns: minmax(0, 1fr); }
+  .bd-src .w4, .bd-src .w3, .bd-src .w2 { grid-column: 1 / -1; }
+  .bd-when, .bd-refwrap { grid-template-columns: minmax(0, 1fr); }
+  .bd-oov { padding-left: 0; border-left: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .bd-ctl { padding-inline: 14px; }
 }
 
@@ -368,11 +439,31 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .node { width: 54px; } .node b { width: 38px; height: 38px; } .hop { height: 38px; }
+  .hopemo { padding: 0 4px; } .hopemo .emo { width: 20px; height: 20px; }
   .wrap { gap: 48px; }
+  h2 { font-size: 1.6rem; } section[id]:not(.hero) { padding-top: 18px; } .fx-num { font-size: 1.95rem; }
 }
 </style>
 </head>
 <body>
+<!-- Task icons and arrows: Twemoji (CC BY 4.0), the icon set the paper uses for the three tasks. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="emo-human" viewBox="0 0 36 36"><path fill="#FFAC33" d="M23.111 2.081c-2.638-.853-8.844-.621-10.395 1.396-4.034.078-8.766 3.724-9.387 8.534-.614 4.76.754 6.971 1.241 10.551.552 4.056 2.832 5.353 4.655 5.896 2.623 3.465 5.411 3.317 10.092 3.317 9.141 0 13.495-6.116 13.88-16.505.232-6.284-3.454-11.043-10.086-13.189z"/><path fill="#FFDC5D" d="M28.339 15.713c-.884-1.225-2.017-2.211-4.499-2.56.931.427 1.823 1.901 1.939 2.715.116.815.233 1.474-.504.659-2.952-3.263-6.167-1.978-9.354-3.972-2.226-1.392-2.903-2.933-2.903-2.933s-.272 2.056-3.646 4.15c-.978.607-2.145 1.959-2.793 3.956-.465 1.435-.321 2.715-.321 4.903 0 6.385 5.262 11.753 11.753 11.753s11.753-5.415 11.753-11.753c0-3.97-.416-5.521-1.425-6.918z"/><path fill="#C1694F" d="M18 31c-2.347 0-3.575-1.16-3.707-1.293-.391-.391-.391-1.023 0-1.414.387-.387 1.013-.39 1.404-.01.051.047.806.717 2.303.717 1.519 0 2.273-.69 2.305-.719.398-.373 1.027-.362 1.408.029.379.393.38 1.011-.006 1.397C21.575 29.84 20.347 31 18 31zm1-5h-2c-.552 0-1-.447-1-1s.448-1 1-1h2c.553 0 1 .447 1 1s-.447 1-1 1z"/><path fill="#662113" d="M13 22c-.552 0-1-.447-1-1v-2c0-.552.448-1 1-1s1 .448 1 1v2c0 .553-.448 1-1 1zm10 0c-.553 0-1-.447-1-1v-2c0-.552.447-1 1-1s1 .448 1 1v2c0 .553-.447 1-1 1z"/></symbol>
+  <symbol id="emo-robot" viewBox="0 0 36 36"><ellipse fill="#F4900C" cx="33.5" cy="14.5" rx="2.5" ry="3.5"/><ellipse fill="#F4900C" cx="2.5" cy="14.5" rx="2.5" ry="3.5"/><path fill="#FFAC33" d="M34 19c0 .553-.447 1-1 1h-3c-.553 0-1-.447-1-1v-9c0-.552.447-1 1-1h3c.553 0 1 .448 1 1v9zM7 19c0 .553-.448 1-1 1H3c-.552 0-1-.447-1-1v-9c0-.552.448-1 1-1h3c.552 0 1 .448 1 1v9z"/><path fill="#FFCC4D" d="M28 5c0 2.761-4.478 4-10 4C12.477 9 8 7.761 8 5s4.477-5 10-5c5.522 0 10 2.239 10 5z"/><path fill="#F4900C" d="M25 4.083C25 5.694 21.865 7 18 7c-3.866 0-7-1.306-7-2.917 0-1.611 3.134-2.917 7-2.917 3.865 0 7 1.306 7 2.917z"/><path fill="#269" d="M30 5.5C30 6.881 28.881 7 27.5 7h-19C7.119 7 6 6.881 6 5.5S7.119 3 8.5 3h19C28.881 3 30 4.119 30 5.5z"/><path fill="#55ACEE" d="M30 6H6c-1.104 0-2 .896-2 2v26h28V8c0-1.104-.896-2-2-2z"/><path fill="#3B88C3" d="M35 33v-1c0-1.104-.896-2-2-2H22.071l-3.364 3.364c-.391.391-1.023.391-1.414 0L13.929 30H3c-1.104 0-2 .896-2 2v1c0 1.104-.104 2 1 2h32c1.104 0 1-.896 1-2z"/><circle fill="#FFF" cx="24.5" cy="14.5" r="4.5"/><circle fill="#DD2E44" cx="24.5" cy="14.5" r="2.721"/><circle fill="#FFF" cx="11.5" cy="14.5" r="4.5"/><path fill="#F5F8FA" d="M29 25.5c0 1.381-1.119 2.5-2.5 2.5h-17C8.119 28 7 26.881 7 25.5S8.119 23 9.5 23h17c1.381 0 2.5 1.119 2.5 2.5z"/><path fill="#CCD6DD" d="M17 23h2v5h-2zm-5 0h2v5h-2zm10 0h2v5h-2zM7 25.5c0 1.21.859 2.218 2 2.45v-4.9c-1.141.232-2 1.24-2 2.45zm20-2.45v4.899c1.141-.232 2-1.24 2-2.45s-.859-2.217-2-2.449z"/><circle fill="#DD2E44" cx="11.5" cy="14.5" r="2.721"/></symbol>
+  <symbol id="emo-says" viewBox="0 0 36 36"><path fill="#BDDDF4" d="M18 1C8.059 1 0 7.268 0 15c0 4.368 2.574 8.268 6.604 10.835C6.08 28.144 4.859 31.569 2 35c5.758-.96 9.439-3.761 11.716-6.416 1.376.262 2.805.416 4.284.416 9.941 0 18-6.268 18-14S27.941 1 18 1z"/><circle fill="#2A6797" cx="18" cy="15" r="2"/><circle fill="#2A6797" cx="26" cy="15" r="2"/><circle fill="#2A6797" cx="10" cy="15" r="2"/></symbol>
+  <symbol id="emo-timer" viewBox="0 0 36 36"><path fill="#292F33" d="M16 5h4v3h-4z"/><path fill="#8899A6" d="M22 1h-8c-1.1 0-2 .9-2 2s.9 2 2 2h8c1.1 0 2-.9 2-2s-.9-2-2-2zm6.184 10.507l-1.504-1.318c-.827-.725-.911-1.995-.186-2.822.725-.827 1.995-.911 2.822-.186l1.504 1.318c.827.725.911 1.995.186 2.822-.725.827-1.995.911-2.822.186z"/><circle fill="#F5F8FA" cx="18" cy="21" r="11"/><path fill="#66757F" d="M18 7C10.268 7 4 13.268 4 21s6.268 14 14 14 14-6.268 14-14S25.732 7 18 7zm0 25c-6.065 0-11-4.935-11-11s4.935-11 11-11 11 4.935 11 11-4.935 11-11 11z"/><path fill="#292F33" d="M27 22H17c-.552 0-1-.447-1-1s.448-1 1-1h10c.553 0 1 .447 1 1s-.447 1-1 1z"/><circle fill="#292F33" cx="18" cy="12" r="1"/><circle fill="#292F33" cx="18" cy="30" r="1"/><circle fill="#292F33" cx="12" cy="15" r="1"/><circle fill="#292F33" cx="24" cy="27" r="1"/><circle fill="#292F33" cx="9" cy="21" r="1"/><circle fill="#292F33" cx="24" cy="15" r="1"/><path fill="#DD2E44" d="M12 28c-.256 0-.512-.098-.707-.293-.391-.391-.391-1.023 0-1.414l7-7c.391-.391 1.023-.391 1.414 0s.391 1.023 0 1.414l-7 7c-.195.195-.451.293-.707.293z"/></symbol>
+  <symbol id="ico-bowl" viewBox="0 0 46 30"><path d="M3 5 H43 A20 21 0 0 1 3 5 Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+  <symbol id="ico-mug" viewBox="0 0 40 37"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="25" height="31" rx="2.5"/><path d="M28 10 A8.5 8.5 0 0 1 28 27"/></g></symbol>
+  <symbol id="ico-pan" viewBox="0 0 63 40"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M37 20 H60" stroke-width="4.6"/><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="11.5"/></g></symbol>
+  <symbol id="ico-bottle" viewBox="0 0 22 47"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 44 V20 L8 13 V3 H14 V13 L19 20 V44 Z"/><path d="M3 32 H19"/></g></symbol>
+  <symbol id="ico-fork" viewBox="0 0 18 46"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 44 V2 M3 2 V20 H15 V2"/></g></symbol>
+  <symbol id="ico-knife" viewBox="0 0 16 46"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27 V2 C14 8 13 20 11 27 Z"/><path d="M7 29 V44" stroke-width="4.6"/></g></symbol>
+  <symbol id="emo-which" viewBox="0 0 36 36"><path fill="#9AAAB4" d="M27.388 24.642L24.56 27.47l-4.95-4.95 2.828-2.828z"/><path fill="#66757F" d="M34.683 29.11l-5.879-5.879c-.781-.781-2.047-.781-2.828 0l-2.828 2.828c-.781.781-.781 2.047 0 2.828l5.879 5.879c1.562 1.563 4.096 1.563 5.658 0 1.56-1.561 1.559-4.094-.002-5.656z"/><circle fill="#8899A6" cx="13.586" cy="13.669" r="13.5"/><circle fill="#BBDDF5" cx="13.586" cy="13.669" r="9.5"/></symbol>
+  <symbol id="emo-where" viewBox="0 0 36 36"><ellipse fill="#292F33" cx="18" cy="34.5" rx="4" ry="1.5"/><path fill="#99AAB5" d="M14.339 10.725S16.894 34.998 18.001 35c1.106.001 3.66-24.275 3.66-24.275h-7.322z"/><circle fill="#DD2E44" cx="18" cy="8" r="8"/></symbol>
+  <symbol id="emo-way" viewBox="0 0 36 36"><circle fill="#F4900C" cx="18" cy="18" r="18"/><circle fill="#FFD983" cx="18" cy="18" r="14.5"/><circle fill="#F5F8FA" cx="18" cy="18" r="13"/><path fill="#CCD6DD" d="M18 8l1.531 6.304 5.54-3.375-3.375 5.54L28 18l-6.304 1.531 3.375 5.54-5.54-3.375L18 28l-1.531-6.304-5.54 3.375 3.375-5.54L8 18l6.304-1.531-3.375-5.54 5.54 3.375z"/><path fill="#292F33" d="M17.343 20.748l8.777 5.381-5.379-8.778z"/><path fill="#DD2E44" d="M18.657 15.267L9.879 9.886l5.38 8.779z"/><circle fill="#8899A6" cx="18" cy="18.008" r="3.055"/><circle fill="#F5F8FA" cx="18" cy="18.008" r="1.648"/></symbol>
+  <symbol id="emo-right" viewBox="0 0 36 36"><path fill="#3B88C3" d="M36 32c0 2.209-1.791 4-4 4H4c-2.209 0-4-1.791-4-4V4c0-2.209 1.791-4 4-4h28c2.209 0 4 1.791 4 4v28z"/><path fill="#FFF" d="M7 14h9V7l13 11-13 11v-7H7z"/></symbol>
+  <symbol id="emo-down" viewBox="0 0 36 36"><path fill="#3B88C3" d="M36 32c0 2.209-1.791 4-4 4H4c-2.209 0-4-1.791-4-4V4c0-2.209 1.791-4 4-4h28c2.209 0 4 1.791 4 4v28z"/><path fill="#FFF" d="M22 7v9h7L18 29 7 16h7V7z"/></symbol>
+</svg>
 <div class="wrap">
 
 <nav class="nav" aria-label="Sections">
@@ -394,52 +485,49 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   <div class="links">
     <a class="btn" href="https://arxiv.org/abs/2612.01173">Paper <small>arXiv 2612.01173</small></a>
     <a class="btn" href="#video">Demo video</a>
-    <span class="btn soon">Data and code <small>coming soon</small></span>
+    <span class="btn soon">Data and code</span>
     <a class="btn ghost" href="#cite">Cite</a>
   </div>
-  <p class="lede"><q>Where did I leave the bowl I poured the rice from?</q> To answer, an assistant has to know which bowl
-  you used, where it ended up, and which way to look from where you stand now. RePin asks all three about the same
-  object, in long first-person kitchen videos where the object is out of view when you ask.</p>
+  <div class="lede">
+    <q>Where did I leave the bowl I poured the rice from?</q>
+    <p>The answer takes <span class="ci">which bowl</span>, <span class="cp">where it ended up</span> and
+    <span class="cd">which way to look</span>. RePin asks all three about the same object, in long first-person kitchen
+    videos, while the object is out of view.</p>
+  </div>
 </section>
 
 <section id="tasks">
   <h2>Three questions along one chain</h2>
-  <p>Each target is tied to a past <em>use event</em>. The chain runs from that event to the object instance, to the
-  place it was last left, to that place's direction from the current view. Each task tests one link, and every question
-  is answered independently.</p>
-  <div class="chain" role="img" aria-label="Chain from use event to instance to place to direction">
-    <div class="node e"><b>E</b><span>use event</span></div><div class="hop"></div>
-    <div class="node i"><b>I</b><span>instance</span></div><div class="hop"></div>
-    <div class="node p"><b>P</b><span>place</span></div><div class="hop"></div>
+  <p>Each task tests one link, starting from a past <span class="ce">use event</span>. Every question is answered on its own.</p>
+  <div class="chain" role="img" aria-label="Chain from use event to instance (Instance Identification), to place (Place Tracking), to direction (Direction Estimation)">
+    <div class="node e"><b>E</b><span>use event</span></div><div class="hop"><span class="hopemo"><svg class="emo" aria-hidden="true"><use href="#emo-which"/></svg></span></div>
+    <div class="node i"><b>I</b><span>instance</span></div><div class="hop"><span class="hopemo"><svg class="emo" aria-hidden="true"><use href="#emo-where"/></svg></span></div>
+    <div class="node p"><b>P</b><span>place</span></div><div class="hop"><span class="hopemo"><svg class="emo" aria-hidden="true"><use href="#emo-way"/></svg></span></div>
     <div class="node d"><b>D</b><span>direction</span></div>
   </div>
   <div class="tasks">
     <article class="task id">
-      <div class="hopname">E &rarr; I</div>
-      <h3>Instance Identification</h3>
+      <h3><svg class="emo" aria-hidden="true"><use href="#emo-which"/></svg>Instance Identification</h3>
       <div class="when">among look-alikes</div>
-      <blockquote>&ldquo;As of 23:11.33, which object did I pour the rice from?&rdquo;</blockquote>
-      <dl><dt>Answer</dt><dd>one of four object images</dd><dt>Questions</dt><dd class="num">1,203</dd></dl>
+      <blockquote>&ldquo;Which object did I pour the rice from?&rdquo;</blockquote>
+      <div class="meta">4 object images &middot; 1,203 questions</div>
     </article>
     <article class="task pt">
-      <div class="hopname">I &rarr; P</div>
-      <h3>Place Tracking</h3>
+      <h3><svg class="emo" aria-hidden="true"><use href="#emo-where"/></svg>Place Tracking</h3>
       <div class="when">as the object moves</div>
-      <blockquote>&ldquo;As of 23:11.33, where did I last leave the object I poured the rice from?&rdquo;</blockquote>
-      <dl><dt>Answer</dt><dd>one of four place photos</dd><dt>Questions</dt><dd class="num">2,880</dd></dl>
+      <blockquote>&ldquo;Where did I last leave it?&rdquo;</blockquote>
+      <div class="meta">4 place photos &middot; 2,880 questions</div>
     </article>
     <article class="task de">
-      <div class="hopname">P &rarr; D</div>
-      <h3>Direction Estimation</h3>
+      <h3><svg class="emo" aria-hidden="true"><use href="#emo-way"/></svg>Direction Estimation</h3>
       <div class="when">as the view changes</div>
-      <blockquote>&ldquo;At 23:11.33, in which direction from where I am now is the place where I last left the object I
-      poured the rice from?&rdquo;</blockquote>
-      <dl><dt>Answer</dt><dd>front, left, behind or right</dd><dt>Questions</dt><dd class="num">1,586</dd></dl>
+      <blockquote>&ldquo;Which way is that place from where I am?&rdquo;</blockquote>
+      <div class="meta">4 directions &middot; 1,586 questions</div>
     </article>
   </div>
   <h3 class="subhead">Follow one bowl through a recording</h3>
-  <p>The same three questions are asked at three moments. The bowl is identified by what I did with it. Where it is,
-  and which way that is, depend on when I ask.</p>
+  <p>The same three questions at three moments: the <span class="ci">instance</span> stays, its
+  <span class="cp">place</span> and <span class="cd">direction</span> change.</p>
   <div class="st" id="story" style="--s:5">
     <div class="st-top">
       <figure class="st-frame">
@@ -448,7 +536,7 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
         <figcaption><b id="st-time">28:21</b><span id="st-cap">I ask once more, facing another way.</span></figcaption>
       </figure>
       <div class="st-ans">
-        <div class="st-corner">Correct answer when I ask at</div>
+        <div class="st-corner">Correct answer at</div>
         <div class="st-col" data-q="0"><b>06:20</b><span>first time</span></div>
         <div class="st-col" data-q="1"><b>23:11</b><span>after the bowl moved</span></div>
         <div class="st-col" data-q="2"><b>28:21</b><span>after I turned</span></div>
@@ -464,9 +552,9 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
         <div class="st-cell p" data-q="2"><b>Dishwasher</b><small>same</small></div>
 
         <div class="st-row d"><i>D</i>Which way is that place from where I am?</div>
-        <div class="st-cell d" data-q="0"><b>Behind &darr;</b></div>
-        <div class="st-cell d changed" data-q="1"><b>To the right &rarr;</b><small>changed</small></div>
-        <div class="st-cell d changed" data-q="2"><b>Behind &darr;</b><small>changed</small></div>
+        <div class="st-cell d" data-q="0"><b>Behind <svg class="emo" aria-hidden="true"><use href="#emo-down"/></svg></b></div>
+        <div class="st-cell d changed" data-q="1"><b>To the right <svg class="emo" aria-hidden="true"><use href="#emo-right"/></svg></b><small>changed</small></div>
+        <div class="st-cell d changed" data-q="2"><b>Behind <svg class="emo" aria-hidden="true"><use href="#emo-down"/></svg></b><small>changed</small></div>
       </div>
     </div>
     <div class="st-line">
@@ -487,21 +575,16 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
     </div>
     <div class="st-ctl">
       <button type="button" id="st-play">Play from the start</button>
-      <span>or pick a moment on the timeline. The timeline is not drawn to scale.</span>
+      <span>or pick a moment. Not to scale.</span>
     </div>
   </div>
-  <p class="note">A model answering at 23:11 gets the video up to 23:11 and nothing after it. Frames: HD-EPIC
-  (Perrett et al., CVPR 2025), CC BY-NC 4.0.</p>
 </section>
 
 <section id="try">
   <h2>Try a question</h2>
-  <p>In the benchmark, a model gets the video up to the moment of the question and nothing after it. Here you get a
-  few moments from that video. Pick an answer to see the correct one.</p>
+  <p>One question per task. Pick an answer, then see what the models chose.</p>
   <div class="tabs" id="quiz-tabs" role="tablist" aria-label="Example questions"></div>
   <div class="quiz" id="quiz" role="tabpanel" aria-live="polite"></div>
-  <p class="note">Frames: HD-EPIC (Perrett et al., CVPR 2025), CC BY-NC 4.0. Model answers are the predictions recorded
-  for the paper, with 64 uniformly sampled frames unless a column says otherwise.</p>
 </section>
 
 <section id="video">
@@ -509,32 +592,25 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   <video controls preload="metadata" playsinline poster="assets/demo_poster.jpg">
     <source src="assets/repin_demo_720p.mp4" type="video/mp4">
   </video>
-  <p class="note">Four minutes: one object followed through all three tasks, examples from more kitchens, and three
-  cases where current models fail. Videos: HD-EPIC (Perrett et al., CVPR 2025), CC BY-NC 4.0.</p>
 </section>
 
 <section id="benchmark">
   <h2>The benchmark</h2>
   <div class="facts">
-    <div><b>5,669</b><span>questions with human-reviewed components</span></div>
+    <div><b>5,669</b><span>questions</span></div>
     <div><b>20,653</b><span>question&ndash;reference combinations</span></div>
-    <div><b>1,448</b><span>target objects in nine kitchens</span></div>
-    <div><b>20.6 min</b><span>average video history, up to 74.7 min</span></div>
+    <div><b>1,448</b><span>objects, nine kitchens</span></div>
+    <div><b>20.6 min</b><span>average video before a question</span></div>
   </div>
-  <p>Questions about the same object are matched, so answers can be compared while one thing changes at a time.</p>
+  <p>Matched questions about the same object change one thing at a time.</p>
   <ul class="pairs">
-    <li><code>c</code><span><strong>Reference.</strong> Replace the event description with an image of the correct
-    instance or place, keeping frames and options fixed.</span></li>
-    <li><code>F</code><span><strong>Evidence.</strong> Change the input frames: no video, 64 uniform frames, or frames
-    around the annotated event and put-down.</span></li>
-    <li><code>t</code><span><strong>Time.</strong> Ask about the same object again later, with and without a move in
-    between.</span></li>
-    <li><code>k</code><span><strong>Task.</strong> Check whether instance, place and direction are all answered
-    correctly for the same object.</span></li>
+    <li><code>c</code><span><strong>Reference</strong>a description, or an image of the <span class="ci">instance</span> or <span class="cp">place</span></span></li>
+    <li><code>F</code><span><strong>Evidence</strong>no video, 64 uniform frames, or frames around the event</span></li>
+    <li><code>t</code><span><strong>Time</strong>the same question later, with or without a move</span></li>
+    <li><code>k</code><span><strong>Task</strong><span class="ci">instance</span>, <span class="cp">place</span> and <span class="cd">direction</span> for one object</span></li>
   </ul>
   <h3 class="subhead">How one question is built</h3>
-  <p>The same bowl again, from the raw recording to the benchmark question. Human reviewers check identities, events,
-  placements, visibility and reference images along the way.</p>
+  <p>The same bowl, from raw recording to question. Human reviewers check each step.</p>
   <div class="bd" id="build">
     <div class="bd-steps" role="tablist" aria-label="Construction steps">
       <button type="button" role="tab" id="bd-tab-0" aria-selected="true"><i>1</i><span>HD-EPIC recording</span></button>
@@ -544,44 +620,54 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
     </div>
 
     <div class="bd-panel on" data-p="0" role="tabpanel">
-      <figure class="bd-shot bd-in" style="--k:0">
-        <img src="assets/ex/rice_use.jpg" width="480" height="480" alt="First-person view of rice being poured from a bowl into a pan" loading="lazy">
-        <figcaption><b>03:42</b>&ldquo;&hellip; tip some of the risotto rice &hellip;&rdquo;</figcaption>
-      </figure>
-      <div class="bd-body">
-        <p class="bd-in" style="--k:1">We start from what HD-EPIC already provides for each recording.</p>
-        <dl class="bd-src">
-          <div class="bd-in" style="--k:2"><dt>Egocentric video</dt><dd><b>156</b> recordings, <b>41.3</b> hours, nine kitchens</dd></div>
-          <div class="bd-in" style="--k:3"><dt>Narrations</dt><dd><b>59,454</b> narrated actions</dd></div>
-          <div class="bd-in" style="--k:4"><dt>Object tracks</dt><dd><b>8,382</b> annotated objects, with every pick-up and put-down</dd></div>
-          <div class="bd-in" style="--k:5"><dt>Kitchen geometry and camera poses</dt><dd>a 3D model of each kitchen, and where the camera is in it</dd></div>
-        </dl>
+      <div class="bd-src">
+        <div class="bd-block w4 bd-in" style="--k:0">
+          <h4>Egocentric video<em><b>156</b> recordings</em></h4>
+          <div class="bd-frames"><img src="assets/ex/hd_v1.jpg" width="360" height="360" alt="First-person view of a kitchen counter" loading="lazy"><img src="assets/ex/hd_v2.jpg" width="360" height="360" alt="First-person view in a second kitchen" loading="lazy"><img src="assets/ex/hd_v3.jpg" width="360" height="360" alt="First-person view in a third kitchen" loading="lazy"><img src="assets/ex/hd_v4.jpg" width="360" height="360" alt="First-person view in a fourth kitchen" loading="lazy"></div>
+        </div>
+        <div class="bd-block w2 bd-in" style="--k:1">
+          <h4>Narrations<em><b>59,454</b> actions</em></h4>
+          <div class="bd-narr"><span><b>03:42</b> &ldquo;&hellip; tip some of the risotto rice &hellip;&rdquo;</span><span><b>03:44</b> &ldquo;continue tipping &hellip;&rdquo;</span></div>
+        </div>
+        <div class="bd-block w2 bd-in" style="--k:2">
+          <h4>Object tracks<em><b>8,382</b> objects</em></h4>
+          <div class="bd-pic"><svg class="bd-icons" viewBox="0 0 319 50" role="img" aria-label="Line drawings of a mug, bowl, plate, fork, knife, spatula, frying pan and bottle" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="15.0" width="25" height="31" rx="2.5" fill="#FFFFFF"/><path d="M29.0 22.0 A8.5 8.5 0 0 1 29.0 39.0"/><path d="M49.3 20.0 H89.3 A20 21 0 0 1 49.3 20.0 Z" fill="#FFFFFF"/><path d="M62.3 42.5 H76.3"/><circle cx="120.1" cy="27.0" r="19" fill="#FFFFFF"/><circle cx="120.1" cy="27.0" r="11.5"/><path d="M156.9 46 V4.0 M150.9 4.0 V22.0 H162.9 V4.0"/><path d="M176.7 29.0 V4.0 C187.7 10.0 186.7 22.0 184.7 29.0 Z" fill="#FFFFFF"/><path d="M180.7 31.0 V46" stroke-width="4.6"/><path d="M207.5 46 V26.0"/><rect x="198.5" y="4.0" width="18" height="22" rx="2" fill="#FFFFFF"/><path d="M204.5 20.0 V10.0 M210.5 20.0 V10.0"/><path d="M262.3 27.0 H285.3" stroke-width="4.6"/><circle cx="245.3" cy="27.0" r="17" fill="#FFFFFF"/><circle cx="245.3" cy="27.0" r="11.5"/><path d="M297.1 46 V22.0 L302.1 15.0 V5.0 H308.1 V15.0 L313.1 22.0 V46 Z" fill="#FFFFFF"/><path d="M297.1 34.0 H313.1"/></svg></div>
+        </div>
+        <div class="bd-block w2 bd-in" style="--k:3">
+          <h4>Place geometry<em><b>9</b> kitchens</em></h4>
+          <div class="bd-pic"><img src="assets/ex/hd_kitchen.png" width="765" height="433" alt="3D model of one kitchen: counters, cupboards and appliances as boxes on a floor" loading="lazy"></div>
+        </div>
+        <div class="bd-block w2 bd-in" style="--k:4">
+          <h4>Camera poses<em><b>41.3</b> hours</em></h4>
+          <div class="bd-pic"><img src="assets/ex/hd_camera.png" width="900" height="288" alt="A camera drawn at four positions along a path above a floor" loading="lazy"></div>
+        </div>
       </div>
     </div>
 
     <div class="bd-panel" data-p="1" role="tabpanel" hidden>
-      <div class="bd-three">
-        <div class="bd-block bd-in" style="--k:0">
+      <div class="bd-src">
+        <div class="bd-block w3 bd-in" style="--k:0">
           <h4><i class="n i">I</i>One object, one record</h4>
-          <div class="bd-merge"><span>bowl</span><span>bowl2</span><span>small bowl</span><b>&rarr;</b><em>this bowl</em></div>
-          <p>Reviewers merge or split the annotated tracks so that each record is one physical object.</p>
+          <div class="bd-pic"><svg class="bd-svg bd-tracks" viewBox="0 0 462 124" role="img" aria-label="Tracks of four bowls, mixed on one time line, are sorted into one time line per bowl"><text x="0" y="37">HD-EPIC tracks</text><path d="M0 62 H170" stroke="var(--line)" stroke-width="1.5"/><rect x="1.7" y="55" width="8.3" height="14" rx="2" fill="#3B88C3"/><rect x="16.6" y="55" width="5" height="14" rx="2" fill="#8E6BBF"/><rect x="24.1" y="55" width="14.9" height="14" rx="2" fill="#3B88C3"/><rect x="44.8" y="55" width="6.6" height="14" rx="2" fill="#2A9D8F"/><rect x="54" y="55" width="11.6" height="14" rx="2" fill="#C9A227"/><rect x="71.4" y="55" width="5" height="14" rx="2" fill="#8E6BBF"/><rect x="78" y="55" width="16.6" height="14" rx="2" fill="#3B88C3"/><rect x="99.6" y="55" width="8.3" height="14" rx="2" fill="#2A9D8F"/><rect x="113.7" y="55" width="5" height="14" rx="2" fill="#C9A227"/><rect x="121.2" y="55" width="13.3" height="14" rx="2" fill="#8E6BBF"/><rect x="139.4" y="55" width="6.6" height="14" rx="2" fill="#2A9D8F"/><rect x="148.6" y="55" width="6.6" height="14" rx="2" fill="#8E6BBF"/><rect x="158.5" y="55" width="6.6" height="14" rx="2" fill="#C9A227"/><text x="0" y="91" font-style="italic">bowl, bowl2, small bowl, &hellip;</text><use href="#emo-human" x="196" y="28" width="24" height="24"/><path d="M184 62 H228" stroke="var(--ink2)" stroke-width="1.6"/><path d="M234 62 L225 57 V67 Z" fill="var(--ink2)"/><text x="208" y="84" text-anchor="middle">merge / split</text><path d="M264 11 H290 A13 13 0 0 1 264 11 Z" fill="#3B88C3" fill-opacity="0.26" stroke="#3B88C3" stroke-width="1.8" stroke-linejoin="round"/><path d="M300 17 H460" stroke="var(--line)" stroke-width="1.5"/><path d="M264 41 H290 A13 13 0 0 1 264 41 Z" fill="#8E6BBF" fill-opacity="0.26" stroke="#8E6BBF" stroke-width="1.8" stroke-linejoin="round"/><path d="M300 47 H460" stroke="var(--line)" stroke-width="1.5"/><path d="M264 71 H290 A13 13 0 0 1 264 71 Z" fill="#2A9D8F" fill-opacity="0.26" stroke="#2A9D8F" stroke-width="1.8" stroke-linejoin="round"/><path d="M300 77 H460" stroke="var(--line)" stroke-width="1.5"/><path d="M264 101 H290 A13 13 0 0 1 264 101 Z" fill="#C9A227" fill-opacity="0.26" stroke="#C9A227" stroke-width="1.8" stroke-linejoin="round"/><path d="M300 107 H460" stroke="var(--line)" stroke-width="1.5"/><rect x="301.6" y="12.5" width="7.9" height="9" rx="1.5" fill="#3B88C3"/><rect x="315.8" y="42.5" width="4.7" height="9" rx="1.5" fill="#8E6BBF"/><rect x="322.9" y="12.5" width="14.2" height="9" rx="1.5" fill="#3B88C3"/><rect x="342.7" y="72.5" width="6.3" height="9" rx="1.5" fill="#2A9D8F"/><rect x="351.4" y="102.5" width="11.1" height="9" rx="1.5" fill="#C9A227"/><rect x="367.9" y="42.5" width="4.7" height="9" rx="1.5" fill="#8E6BBF"/><rect x="374.3" y="12.5" width="15.8" height="9" rx="1.5" fill="#3B88C3"/><rect x="394.8" y="72.5" width="7.9" height="9" rx="1.5" fill="#2A9D8F"/><rect x="408.2" y="102.5" width="4.7" height="9" rx="1.5" fill="#C9A227"/><rect x="415.3" y="42.5" width="12.6" height="9" rx="1.5" fill="#8E6BBF"/><rect x="432.7" y="72.5" width="6.3" height="9" rx="1.5" fill="#2A9D8F"/><rect x="441.4" y="42.5" width="6.3" height="9" rx="1.5" fill="#8E6BBF"/><rect x="450.9" y="102.5" width="6.3" height="9" rx="1.5" fill="#C9A227"/></svg></div>
         </div>
-        <div class="bd-block bd-in" style="--k:2">
+        <div class="bd-block w3 bd-in" style="--k:1">
           <h4><i class="n e">E</i>A use event that picks it out</h4>
-          <div class="bd-narr"><span><b>03:42</b> &ldquo;&hellip; tip some of the risotto rice &hellip;&rdquo;</span><span><b>03:44</b> &ldquo;continue tipping &hellip;&rdquo;</span></div>
-          <div class="bd-fields"><span>action <b>pour</b></span><span>material <b>rice</b></span><span>role <b>source</b></span></div>
-          <p class="bd-quote">&ldquo;the object I poured the rice from&rdquo;</p>
-          <p>A language model proposes the event from the narrations. Reviewers confirm the object, the action and the
-          role, and that the description fits only this object.</p>
+          <div class="bd-row"><svg class="emo" role="img" aria-label="Narrations"><use href="#emo-says"/></svg><div class="bd-narr"><span><b>03:42</b> &ldquo;&hellip; tip some of the risotto rice &hellip;&rdquo;</span><span><b>03:44</b> &ldquo;continue tipping &hellip;&rdquo;</span></div><i class="bd-brace"></i><b class="bd-one">1 event</b></div>
+          <div class="bd-row"><svg class="emo" role="img" aria-label="Automatic"><use href="#emo-robot"/></svg><div class="bd-fields"><span>action <b>pour</b></span><span>material <b>rice</b></span><span class="src">role <b>source</b></span></div></div>
+          <p class="bd-quote">&ldquo;the object I poured the rice <span class="ce">from</span>&rdquo;</p>
+          <div class="bd-row"><svg class="emo" role="img" aria-label="Human reviewer"><use href="#emo-human"/></svg><div class="bd-ticks"><span>object</span><span>role</span><span>wording</span><span>unique</span></div></div>
         </div>
-        <div class="bd-block bd-in" style="--k:4">
-          <h4><i class="n p">P</i>Where it rests, and when to ask</h4>
-          <div class="bd-rest"><span class="x">counter</span><span class="y">dishwasher</span></div>
-          <ul>
-            <li>ask at least 30 s after a put-down</li>
-            <li>repeat questions at least 120 s apart</li>
-            <li>the object must be out of view when asked</li>
-          </ul>
+        <div class="bd-block w2 bd-in" style="--k:2">
+          <h4><i class="n p">P</i>Where it rests<em><svg class="emo" role="img" aria-label="Human reviewer"><use href="#emo-human"/></svg></em></h4>
+          <div class="bd-pic"><img src="assets/ex/hd_plan.png" width="720" height="459" alt="Floor plan of part of the kitchen: an arrow from one counter section to the dishwasher" loading="lazy"></div>
+          <div class="bd-legend"><span><i class="sw x"></i><b>X</b> counter</span><span><i class="sw y"></i><b>Y</b> dishwasher</span></div>
+        </div>
+        <div class="bd-block w4 bd-in" style="--k:3">
+          <h4><svg class="emo" aria-hidden="true"><use href="#emo-timer"/></svg>When to ask<em><svg class="emo" role="img" aria-label="Automatic"><use href="#emo-robot"/></svg></em></h4>
+          <div class="bd-when">
+            <svg class="bd-svg bd-band" viewBox="0 0 392 132" role="img" aria-label="Time line: the bowl is used, put down on the counter, later moved to the dishwasher. Questions at three times have the answers X, Y and Y."><path d="M58.9 24 H143.4 M58.9 19 V29 M143.4 19 V29" stroke="var(--ink2)" stroke-width="1.3" fill="none"/><text x="101.2" y="13" text-anchor="middle" class="k">&ge;30 s</text><path d="M289.1 24 H344.6 M289.1 19 V29 M344.6 19 V29" stroke="var(--ink2)" stroke-width="1.3" fill="none"/><text x="316.9" y="13" text-anchor="middle" class="k">&ge;120 s</text><path d="M143.4 29 V48" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="2.5 2.5"/><path d="M289.1 29 V48" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="2.5 2.5"/><path d="M344.6 29 V48" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="2.5 2.5"/><rect x="10" y="52" width="48.9" height="26" fill="var(--e-edge)"/><rect x="58.9" y="52" width="133.4" height="26" fill="#F9D9DD"/><rect x="192.3" y="52" width="167.9" height="26" fill="#F1ABB4"/><path d="M360.2 65 H382" stroke="var(--ink2)" stroke-width="1.6"/><path d="M390 65 L380 60 V70 Z" fill="var(--ink2)"/><path d="M11.5 52 V78" stroke="var(--e)" stroke-width="3"/><path d="M58.9 52 V78" stroke="var(--p)" stroke-width="3"/><text x="58.9" y="45" text-anchor="middle" fill="var(--p-ink)">put down</text><path d="M192.3 52 V78" stroke="var(--p)" stroke-width="3"/><text x="192.3" y="45" text-anchor="middle" fill="var(--p-ink)">moved</text><text x="68.9" y="70" class="k">X</text><text x="202.3" y="70" class="k">Y</text><text x="241.3" y="70" text-anchor="middle" class="k">&middot;&middot;&middot;</text><text x="34.5" y="95" text-anchor="middle" fill="var(--e-ink)" font-weight="600">use</text><path d="M143.4 47 V83" stroke="var(--ink)" stroke-width="3"/><text x="143.4" y="98" text-anchor="middle" font-style="italic" fill="var(--ink)">t<tspan dy="4" font-size="9.5" font-style="normal">0</tspan></text><text x="143.4" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="var(--p-ink)">X</text><path d="M289.1 47 V83" stroke="var(--ink)" stroke-width="3"/><text x="289.1" y="98" text-anchor="middle" font-style="italic" fill="var(--ink)">t<tspan dy="4" font-size="9.5" font-style="normal">1</tspan></text><text x="289.1" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="var(--p-ink)">Y</text><path d="M344.6 47 V83" stroke="var(--ink)" stroke-width="3"/><text x="344.6" y="98" text-anchor="middle" font-style="italic" fill="var(--ink)">t<tspan dy="4" font-size="9.5" font-style="normal">2</tspan></text><text x="344.6" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="var(--p-ink)">Y</text><text x="10" y="126">answer</text></svg>
+            <div class="bd-oov"><svg class="bd-oov-pic" viewBox="0 0 136 72" role="img" aria-label="The bowl is inside a cupboard and the camera looks the other way"><rect x="5.5" y="19.8" width="41.8" height="48.4" fill="#FFFFFF" stroke="#7B7E84" stroke-width="1.6"/><path d="M13.2 46.2 H39.6 A13.2 13.2 0 0 1 13.2 46.2 Z" fill="#3B88C3" fill-opacity="0.16" stroke="#3B88C3" stroke-width="1.4" stroke-dasharray="3 2.2" stroke-linejoin="round"/><path d="M26.4 19.8 V68.2" stroke="#7B7E84" stroke-width="1.6"/><circle cx="22" cy="36.3" r="1.8" fill="#7B7E84"/><circle cx="30.8" cy="36.3" r="1.8" fill="#7B7E84"/><image href="assets/ex/hd_frustum.png" x="73" y="4.9" width="59.4" height="48.2"/><path d="M71.5 14.3 L49.5 30.8" stroke="#7B7E84" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M54.5 16.6 L66.5 28.6 M54.5 28.6 L66.5 16.6" stroke="var(--p)" stroke-width="2.4" stroke-linecap="round"/></svg><b>Out of view when asked</b><span class="bd-who"><svg class="emo" role="img" aria-label="Automatic"><use href="#emo-robot"/></svg> proposes <i>&rarr;</i> <svg class="emo" role="img" aria-label="Human reviewer"><use href="#emo-human"/></svg> confirms</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -589,80 +675,89 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
     <div class="bd-panel" data-p="2" role="tabpanel" hidden>
       <div class="bd-three">
         <div class="bd-block id bd-in" style="--k:0">
-          <h4>Instance Identification</h4>
+          <h4><svg class="emo" aria-hidden="true"><use href="#emo-which"/></svg>Instance Identification</h4>
+          <p class="bd-cap">Three wrong options, most similar first</p>
+          <ol class="bd-prio">
+            <li><span>same <b>fine</b> category</span><span class="ic"><svg class="ico" width="28" height="18" aria-hidden="true" style="color:#8E6BBF"><use href="#ico-bowl"/></svg><svg class="ico" width="28" height="18" aria-hidden="true" style="color:#2A9D8F"><use href="#ico-bowl"/></svg></span></li>
+            <li><span>same <b>coarse</b> category</span><span class="ic"><svg class="ico" width="22" height="20" aria-hidden="true"><use href="#ico-mug"/></svg><svg class="ico" width="32" height="20" aria-hidden="true"><use href="#ico-pan"/></svg><svg class="ico" width="11" height="23" aria-hidden="true"><use href="#ico-bottle"/></svg></span></li>
+            <li><span>other</span><span class="ic"><svg class="ico" width="9" height="23" aria-hidden="true"><use href="#ico-fork"/></svg><svg class="ico" width="8" height="23" aria-hidden="true"><use href="#ico-knife"/></svg></span></li>
+          </ol>
           <div class="bd-thumbs four"><img src="assets/ex/rice_opt_A.jpg" alt="Candidate A" loading="lazy"><img src="assets/ex/rice_opt_B.jpg" alt="Candidate B" loading="lazy"><img class="hit" src="assets/ex/rice_opt_C.jpg" alt="Candidate C, the target" loading="lazy"><img src="assets/ex/rice_opt_D.jpg" alt="Candidate D" loading="lazy"></div>
-          <p>The target and three other objects from the same recording: same fine category first, then same coarse
-          category, then others. A reviewer accepts or swaps each option.</p>
         </div>
         <div class="bd-block pt bd-in" style="--k:2">
-          <h4>Place Tracking</h4>
-          <div class="bd-thumbs four wide"><img class="hit" src="assets/ex/rice_place_A.jpg" alt="Dishwasher" loading="lazy"><img src="assets/ex/rice_place_B.jpg" alt="Another counter" loading="lazy"><img src="assets/ex/rice_place_C.jpg" alt="Sink" loading="lazy"><img class="hit" src="assets/ex/rice_place_D.jpg" alt="Counter" loading="lazy"></div>
-          <p>Every place the object rested in this group of questions, plus a clearly separate place of the same type
-          and places that are likely for this kind of object. Options and their order stay fixed across the group.</p>
+          <h4><svg class="emo" aria-hidden="true"><use href="#emo-where"/></svg>Place Tracking</h4>
+          <p class="bd-cap">Four place options, filled in this order</p>
+          <ol class="bd-prio">
+            <li><span><b>every</b> place the object rested</span><span class="ic"><i class="sw x"></i><i class="sw y"></i></span></li>
+            <li><span>another place of the <b>same type</b></span></li>
+            <li><span>where such objects are <b>usually</b> put</span></li>
+          </ol>
+          <div class="bd-thumbs four wide"><figure class="hit"><img src="assets/ex/rice_place_D.jpg" alt="Counter" loading="lazy"><figcaption><b>X</b></figcaption></figure><figure class="hit"><img src="assets/ex/rice_place_A.jpg" alt="Dishwasher" loading="lazy"><figcaption><b>Y</b></figcaption></figure><figure><img src="assets/ex/rice_place_B.jpg" alt="Another counter" loading="lazy"></figure><figure><img src="assets/ex/rice_place_C.jpg" alt="Sink" loading="lazy"></figure></div>
         </div>
         <div class="bd-block de bd-in" style="--k:4">
-          <h4>Direction Estimation</h4>
-          <div class="bd-dial" id="bd-dial" role="img" aria-label="Four 90 degree sectors around the camera; the place lies entirely in the sector to the right"></div>
-          <p>The direction comes from the kitchen geometry and the camera pose. A question is kept only if the whole
-          place lies inside one of the four sectors, with a margin.</p>
+          <h4><svg class="emo" aria-hidden="true"><use href="#emo-way"/></svg>Direction Estimation</h4>
+          <p class="bd-cap">From place geometry and camera pose</p>
+          <div class="bd-dials"><figure><svg viewBox="0 0 132 132" role="img" aria-label="The place lies inside the sector to the right"><circle cx="66" cy="66" r="58" fill="#FFFFFF" stroke="var(--line)" stroke-width="1.5"/><path d="M66 66 L107 25 A58 58 0 0 1 107 107 Z" fill="var(--d)" fill-opacity="0.24"/><path d="M66 66 L25 25 M66 66 L107 25 M66 66 L25 107 M66 66 L107 107" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M66 66 L58.5 53 A15 15 0 0 1 73.5 53 Z" fill="var(--ink)" fill-opacity="0.2"/><circle cx="66" cy="66" r="4.5" fill="var(--ink)"/><rect x="92" y="55" width="16" height="22" rx="3" fill="var(--p)"/><text x="66" y="24" text-anchor="middle">front</text><text x="66" y="118" text-anchor="middle">behind</text><text x="22" y="70" text-anchor="middle">left</text></svg><figcaption class="yes">whole place in one sector</figcaption></figure><figure><svg viewBox="0 0 132 132" role="img" aria-label="The place lies across two sectors"><circle cx="66" cy="66" r="58" fill="#FFFFFF" stroke="var(--line)" stroke-width="1.5"/><path d="M66 66 L25 25 M66 66 L107 25 M66 66 L25 107 M66 66 L107 107" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M66 66 L58.5 53 A15 15 0 0 1 73.5 53 Z" fill="var(--ink)" fill-opacity="0.2"/><circle cx="66" cy="66" r="4.5" fill="var(--ink)"/><rect x="88" y="23" width="16" height="22" rx="3" fill="var(--p)" transform="rotate(45 96 34)"/><text x="66" y="24" text-anchor="middle">front</text><text x="66" y="118" text-anchor="middle">behind</text><text x="22" y="70" text-anchor="middle">left</text><text x="109" y="70" text-anchor="middle">right</text></svg><figcaption class="no">across two: dropped</figcaption></figure></div>
         </div>
       </div>
     </div>
 
     <div class="bd-panel" data-p="3" role="tabpanel" hidden>
-      <div class="bd-refs">
-        <table class="bd-in" style="--k:0">
-          <thead><tr><th>The target can be given as</th><th>ID</th><th>PT</th><th>DE</th></tr></thead>
-          <tbody>
-            <tr><td><i class="n e">E</i>&ldquo;the <b>object</b> I poured the rice from&rdquo;</td><td><span class="dot i"></span></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
-            <tr><td><i class="n e">E</i>&ldquo;the <b>container</b> I poured the rice from&rdquo;</td><td></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
-            <tr><td><i class="n e">E</i>&ldquo;the <b>bowl</b> I poured the rice from&rdquo;</td><td></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
-            <tr><td><i class="n i">I</i>an image of the bowl</td><td></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
-            <tr><td><i class="n p">P</i>a photo of the place</td><td></td><td></td><td><span class="dot d"></span></td></tr>
-          </tbody>
-          <tfoot><tr><td>References per question</td><td>1</td><td>4</td><td>5</td></tr></tfoot>
-        </table>
-        <div class="bd-sum bd-in" style="--k:2">
-          <div><b>1,203</b><span>&times; 1</span></div><i>+</i>
-          <div><b>2,880</b><span>&times; 4</span></div><i>+</i>
-          <div><b>1,586</b><span>&times; 5</span></div><i>=</i>
-          <div class="tot"><b>20,653</b><span>question&ndash;reference combinations</span></div>
+      <div class="bd-refwrap">
+        <div class="bd-refs">
+          <table class="bd-in" style="--k:0">
+            <thead><tr><th>The target can be given as</th><th><svg class="emo" aria-hidden="true"><use href="#emo-which"/></svg><span>ID</span></th><th><svg class="emo" aria-hidden="true"><use href="#emo-where"/></svg><span>PT</span></th><th><svg class="emo" aria-hidden="true"><use href="#emo-way"/></svg><span>DE</span></th></tr></thead>
+            <tbody>
+              <tr><td><i class="n e">E</i>&ldquo;the <b>object</b> I poured the rice from&rdquo;</td><td><span class="dot i"></span></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
+              <tr><td><i class="n e">E</i>&ldquo;the <b>container</b> I poured the rice from&rdquo;</td><td></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
+              <tr><td><i class="n e">E</i>&ldquo;the <b>bowl</b> I poured the rice from&rdquo;</td><td></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
+              <tr class="pic"><td><i class="n i">I</i>an image of the bowl<img src="assets/ex/rice_ref.jpg" width="448" height="448" alt="The bowl, outlined in red" loading="lazy"></td><td></td><td><span class="dot p"></span></td><td><span class="dot d"></span></td></tr>
+              <tr class="pic"><td><i class="n p">P</i>a photo of the place<img src="assets/ex/rice_place_A.jpg" width="600" height="450" alt="The dishwasher, outlined in red" loading="lazy"></td><td></td><td></td><td><span class="dot d"></span></td></tr>
+            </tbody>
+            <tfoot><tr><td>References per question</td><td>1</td><td>4</td><td>5</td></tr></tfoot>
+          </table>
+          <p class="bd-in" style="--k:3">An image of the bowl skips <span class="ci">identifying</span> it. A photo of the place also skips <span class="cp">tracking</span> it.</p>
         </div>
-        <p class="bd-in" style="--k:3">Swapping the description for the correct image gives a model a later entry point into the chain,
-        with the video and the options unchanged.</p>
+        <div class="bd-total bd-in" style="--k:2">
+          <h4>RePin</h4>
+          <div class="row"><svg class="emo" aria-hidden="true"><use href="#emo-which"/></svg><b class="ti">1,203</b><span>&times; 1</span></div>
+          <div class="row"><svg class="emo" aria-hidden="true"><use href="#emo-where"/></svg><b class="tp">2,880</b><span>&times; 4</span></div>
+          <div class="row"><svg class="emo" aria-hidden="true"><use href="#emo-way"/></svg><b class="td">1,586</b><span>&times; 5</span></div>
+          <div class="tot"><span>questions</span><b>5,669</b></div>
+          <div class="tot"><span>question&ndash;reference combinations</span><b>20,653</b></div>
+        </div>
       </div>
     </div>
 
-    <div class="bd-ctl"><button type="button" id="bd-next">Next step</button><span id="bd-count">Step 1 of 4</span></div>
+    <div class="bd-ctl"><button type="button" id="bd-next">Next step</button><span id="bd-count">Step 1 of 4</span><span class="bd-key" id="bd-key" hidden><svg class="emo" aria-hidden="true"><use href="#emo-robot"/></svg> proposed automatically <svg class="emo" aria-hidden="true"><use href="#emo-human"/></svg> checked by a reviewer</span></div>
   </div>
 </section>
 
 <section id="findings">
   <h2>What we found</h2>
-  <p>We evaluate seven open-weight and two proprietary vision&ndash;language models, and people on the same questions.
-  Point at a mark to read its value.</p>
+  <p>Seven open-weight and two proprietary vision&ndash;language models, and people on the same questions.</p>
 
   <article class="fx">
     <div class="fx-text">
-      <b class="fx-num">up to 31.7 points</b>
+      <b class="fx-num"><small>up to</small>31.7<small>points</small></b>
       <h3>People do better from the same frames</h3>
-      <p>Given the same 64 frames, people score 89&ndash;91%. They exceed the best proprietary model by 7.5 points on
-      Instance Identification, 20.8 on Place Tracking and 31.7 on Direction Estimation.</p>
+      <p>From the same 64 frames, people score <b>89&ndash;91%</b>. They lead the best proprietary model by <b>7.5</b> points on
+      <span class="ci">ID</span>, <b>20.8</b> on <span class="cp">PT</span> and <b>31.7</b> on <span class="cd">DE</span>.</p>
     </div>
     <div class="fx-viz">
       <div class="chart" id="chart-human" role="img" aria-label="Scores of people and nine models on the same 60 questions per task. People score about 90 percent on all three tasks; the best model scores 82, 70 and 58 percent."></div>
       <div class="legend" id="legend-human"></div>
-      <p class="chart-note">The same 60 questions per task. Models see 64 uniformly sampled frames.</p>
+      <p class="chart-note">60 questions per task. Models see 64 uniform frames.</p>
     </div>
   </article>
 
   <article class="fx pt">
     <div class="fx-text">
-      <b class="fx-num">13&ndash;34 points lost</b>
+      <b class="fx-num">13&ndash;34<small>points lost</small></b>
       <h3>Tracking breaks after a move</h3>
-      <p>For eight of the nine models, Place Tracking accuracy drops by 13&ndash;34 points once the object has moved.
-      Six of the seven open-weight models pick the old place more often than the new one.</p>
-      <p><a href="#try" data-quiz="3">See it on one object: the butter, after a move</a></p>
+      <p>After a move, <span class="cp">Place Tracking</span> drops by <b>13&ndash;34</b> points for eight of the nine models.
+      Six of the seven open-weight models choose the old place more often than the new one.</p>
+      <p><a href="#try" data-quiz="1">See it on one object</a></p>
     </div>
     <div class="fx-viz">
       <div class="chart" id="chart-move" role="img" aria-label="Change in Place Tracking accuracy from an earlier to a later question, per model, with and without a move in between. With a move, eight of nine models lose 13 to 34 points; without a move the change stays within a few points."></div>
@@ -673,30 +768,30 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
 
   <article class="fx">
     <div class="fx-text">
-      <b class="fx-num">38.9% and 3.1%</b>
+      <b class="fx-num">38.9%<small>and</small>3.1%</b>
       <h3>All three answers are rarely right together</h3>
-      <p>Even when the instance image and the correct place image are given, all three answers are correct for at most
-      38.9% of matched objects with proprietary models and 3.1% with open-weight models.</p>
+      <p>Even with the <span class="ci">instance</span> and <span class="cp">place</span> images given, all three answers are
+      correct for at most <b>38.9%</b> of matched objects (proprietary) and <b>3.1%</b> (open-weight).</p>
     </div>
     <div class="fx-viz">
       <div class="chart" id="chart-chain" role="img" aria-label="Share of 298 matched sets of three questions answered correctly along the chain, per model: instance, instance and place, and all three. The share with all three correct is 33 to 39 percent for the two proprietary models and 1 to 3 percent for the open-weight models."></div>
       <div class="legend" id="legend-chain"></div>
-      <p class="chart-note">298 matched sets of three questions about the same object, asked at the same moment, 64 uniform frames. Guessing gets all three right 1.6% of the time.</p>
+      <p class="chart-note">298 matched sets of three questions, 64 uniform frames. Chance: 1.6%.</p>
     </div>
   </article>
 
   <article class="fx de">
     <div class="fx-text">
-      <b class="fx-num">Opposite effects</b>
+      <b class="fx-num">+13.2<small>to</small>&minus;13.4<small>points</small></b>
       <h3>History helps some models and hurts others</h3>
-      <p>With the correct place image, adding earlier frames raises Direction Estimation for the two proprietary models
-      by 5.4 and 13.2 points, and lowers it by 4.3&ndash;13.4 points for all seven open-weight models.</p>
-      <p><a href="#try" data-quiz="5">See it on one question: with and without history</a></p>
+      <p>With the correct place image, earlier frames raise <span class="cd">Direction Estimation</span> by <b>5.4</b> and
+      <b>13.2</b> points for the two proprietary models and lower it by <b>4.3&ndash;13.4</b> for all seven open-weight models.</p>
+      <p><a href="#try" data-quiz="2">See it on one question</a></p>
     </div>
     <div class="fx-viz">
       <div class="chart" id="chart-history" role="img" aria-label="Change in Direction Estimation when 64 frames of history are added to the query frame, per model. The two proprietary models gain 5 and 13 points; all seven open-weight models lose 4 to 13 points."></div>
       <div class="legend" id="legend-history"></div>
-      <p class="chart-note">Direction Estimation with the correct place image: 64 uniform frames minus the query frame alone.</p>
+      <p class="chart-note">64 uniform frames minus the query frame alone.</p>
     </div>
   </article>
 </section>
@@ -712,8 +807,8 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
 </section>
 
 <footer>
-  <div>RePin is built on <a href="https://hd-epic.github.io/">HD-EPIC</a>. Video frames on this page come from HD-EPIC
-  (Perrett et al., CVPR 2025) and are used under CC BY-NC 4.0.</div>
+  <div>Video and frames from <a href="https://hd-epic.github.io/">HD-EPIC</a> (Perrett et al., CVPR 2025), CC BY-NC 4.0.
+  Icons: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC BY 4.0.</div>
   <div>Benchmark questions, reference images and evaluation code will be released.</div>
 </footer>
 
@@ -729,94 +824,79 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   });
 })();
 
-/* Try a question: examples from the demo video. Answers and model picks are those shown in the paper and the video. */
+/* Try a question: one question per task (the knife and butter cases of the demo video, the direction case of the
+   paper's qualitative figure). Every card has the same parts: three moments, the question, four options, then the
+   models' answers. A moment is a clip of five to six seconds at recording speed, without sound, cut from the
+   recording before the question time; its poster is one frame of that clip. The clips of a card play once in turn
+   when the card comes into view or is opened; a moment also plays while the mouse is over it, or on a click or tap. */
 (function () {
   var A = 'assets/ex/';
-  var RICE_PLACES = ['Dishwasher', 'Another counter', 'Sink', 'Counter'];
   var EX = [
-    { tab: 'Which bowl?', task: 'Instance Identification', hop: 'E → I',
-      seen: 'Asked at 23:11. Three moments from the video before that:',
-      moments: [['rice_use.jpg', '03:44', 'I pour the rice from a bowl'], ['rice_put.jpg', '03:50', 'I put the bowl on the counter'],
-                ['rice_moved.jpg', '06:52', 'I move it into the dishwasher']],
-      q: 'As of 23:11.33, which object did I pour the rice from?',
-      kind: 'img', opts: ['rice_opt_A.jpg', 'rice_opt_B.jpg', 'rice_opt_C.jpg', 'rice_opt_D.jpg'], ans: 'C',
-      why: 'The use event at 03:44 picks out this bowl. The other three are different objects from the same recording.' },
-    { tab: 'Where is the bowl?', task: 'Place Tracking', hop: 'I → P',
-      seen: 'Asked at 23:11. The bowl is out of view at that moment. Three moments from the video before that:',
-      moments: [['rice_use.jpg', '03:44', 'I pour the rice from a bowl'], ['rice_put.jpg', '03:50', 'I put the bowl on the counter'],
-                ['rice_moved.jpg', '06:52', 'I move it into the dishwasher']],
-      q: 'As of 23:11.33, where did I last leave the object I poured the rice from?',
-      kind: 'place', opts: ['rice_place_A.jpg', 'rice_place_B.jpg', 'rice_place_C.jpg', 'rice_place_D.jpg'], labels: RICE_PLACES, ans: 'A',
-      why: 'Asked at 06:20, the same question has a different answer: the bowl was still on the counter (D). It went into the dishwasher at 06:52.' },
-    { tab: 'Which way?', task: 'Direction Estimation', hop: 'P → D',
-      seen: 'Asked at 23:11. The bowl and the dishwasher are out of view at that moment.',
-      moments: [['rice_moved.jpg', '06:52', 'I leave the bowl in the dishwasher'], ['rice_now.jpg', '23:11', 'What I see when the question is asked']],
-      q: 'At 23:11.33, in which direction from where I am now is the place where I last left the object I poured the rice from?',
-      kind: 'text', labels: ['To the right', 'In front', 'To the left', 'Behind'], ans: 'A', dial: 'right',
-      why: 'At 23:11 I am facing the fridge and the dishwasher is to my right. Five minutes later, at 28:21, I have turned and it is behind me.' },
-    { tab: 'Butter, after a move', task: 'Place Tracking', hop: 'I → P',
-      seen: 'Asked at 16:32. Three moments from the video before that:',
-      moments: [['butter_use.jpg', '05:07', 'I cut butter from it'], ['butter_put.jpg', '05:26', 'I put it on the counter'],
-                ['butter_moved.jpg', '07:20', 'I put it in the fridge']],
-      q: 'As of 16:32.73, where did I last leave the object I cut butter from?',
-      kind: 'place', opts: ['butter_place_A.jpg', 'butter_place_B.jpg', 'butter_place_C.jpg', 'butter_place_D.jpg'], ans: 'C',
-      why: 'The same question is asked three times. At 06:37 it is still on the counter and all three models are right. After it goes into the fridge, Qwen3.6-27B keeps choosing the old place, and at 16:32 both proprietary models choose another counter.',
-      times: ['06:37', '09:38', '16:32'], correct: ['B', 'C', 'C'],
-      models: [['GPT-6.1 Sol', ['B', 'C', 'D']], ['Gemini 3.8 Flash', ['B', 'D', 'D']], ['Qwen3.6-27B', ['B', 'B', 'B']]] },
-    { tab: 'Which knife?', task: 'Instance Identification', hop: 'E → I',
-      seen: 'Asked at 25:26. Three moments from the video before that:',
-      moments: [['knife_e1.jpg', '01:16', 'I look at knives from the block and put them back'], ['knife_e2.jpg', '01:21', 'I keep the serrated knife'],
-                ['knife_e3.jpg', '13:35', 'I cut the garlic clove with it']],
+    { cls: 'id', tab: 'Instance Identification',
+      moments: [['knife_e1_p.jpg', '01:16', 'Knives taken out, put back', 'knife_e1.mp4'], ['knife_e2_p.jpg', '01:21', 'One knife kept', 'knife_e2.mp4'], ['knife_e3_p.jpg', '13:35', 'Garlic cut with it', 'knife_e3.mp4']],
       q: 'As of 25:26.27, which object did I use to cut the garlic clove?',
       kind: 'img', opts: ['knife_opt_A.jpg', 'knife_opt_B.jpg', 'knife_opt_C.jpg', 'knife_opt_D.jpg'], ans: 'D',
-      why: 'GPT-6.1 Sol and Qwen3.6-27B pick another knife from the block.',
-      times: ['25:26'], correct: ['D'],
-      models: [['GPT-6.1 Sol', ['B']], ['Gemini 3.8 Flash', ['D']], ['Qwen3.6-27B', ['B']]] },
-    { tab: 'With and without history', task: 'Direction Estimation', hop: 'P → D',
-      seen: 'Asked at 28:59, together with a photo of the place. Three moments from the video before that, and the photo:',
-      moments: [['yeast_pour.jpg', '00:55', 'Just after I pour the yeast mixture from the bowl'], ['yeast_put.jpg', '26:41', 'The bowl sits where I left it'],
-                ['yeast_now.jpg', '28:59', 'What I see when the question is asked'], ['yeast_ref.jpg', 'Photo', 'The place I am asked about']],
+      head: 'Asked at', cols: ['25:26'], correct: ['D'],
+      rows: [['GPT-6.1 Sol', ['B']], ['Gemini 3.8 Flash', ['D']], ['Qwen3.6-27B', ['B']]] },
+    { cls: 'pt', tab: 'Place Tracking',
+      moments: [['butter_use_p.jpg', '05:07', 'Butter cut from it', 'butter_use.mp4'], ['butter_put_p.jpg', '05:26', 'Put on the counter', 'butter_put.mp4'], ['butter_moved_p.jpg', '07:20', 'Moved to the fridge', 'butter_moved.mp4']],
+      q: 'As of 16:32.73, where did I last leave the object I cut butter from?',
+      kind: 'place', opts: ['butter_place_A.jpg', 'butter_place_B.jpg', 'butter_place_C.jpg', 'butter_place_D.jpg'], ans: 'C',
+      head: 'Asked at', cols: ['06:37', '09:38', '16:32'], correct: ['B', 'C', 'C'],
+      rows: [['GPT-6.1 Sol', ['B', 'C', 'D']], ['Gemini 3.8 Flash', ['B', 'D', 'D']], ['Qwen3.6-27B', ['B', 'B', 'B']]] },
+    { cls: 'de', tab: 'Direction Estimation',
+      moments: [['yeast_put_p.jpg', '26:41', 'The place, in view', 'yeast_put.mp4'], ['yeast_now_p.jpg', '28:59', 'View when asked', 'yeast_now.mp4'], ['yeast_ref.jpg', 'Reference', 'The place asked about']],
       q: 'At 28:59.80, in which direction is the location shown in the reference image?',
-      kind: 'text', labels: ['In front', 'To the left', 'Behind', 'To the right'], ans: 'C', dial: 'behind',
-      why: 'From the frame at 28:59 alone, GPT-6.1 Sol is right, Gemini 3.8 Flash answers to the right, and two of the seven open-weight models are right. With 64 frames of history, both proprietary models are right and none of the open-weight models is.',
-      timesLabel: 'Input', times: ['Query frame only', 'With 64 frames'], correct: ['Behind', 'Behind'],
-      models: [['GPT-6.1 Sol', [['Behind', true], ['Behind', true]]], ['Gemini 3.8 Flash', [['To the right', false], ['Behind', true]]],
-               ['Open-weight models', [['2 of 7 correct', null], ['0 of 7 correct', null]]]] }
+      kind: 'text', labels: ['In front', 'To the left', 'Behind', 'To the right'], ans: 'C',
+      head: 'Input', cols: ['Query frame only', '64 frames'], correct: ['Behind', 'Behind'],
+      rows: [['GPT-6.1 Sol', [['Behind', true], ['Behind', true]]], ['Gemini 3.8 Flash', [['To the right', false], ['Behind', true]]],
+             ['Qwen3.6-27B', [['To the left', false], ['In front', false]]]] }
   ];
   var L = 'ABCD', tabs = document.getElementById('quiz-tabs'), box = document.getElementById('quiz');
   if (!tabs || !box) return;
-  var cur = 0, picked = null, shown = false;
+  var cur = 0, picked = null, shown = false, run = 0, seen = false;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function dial(dir) {
-    var pos = { front: [60, 22], right: [98, 60], behind: [60, 98], left: [22, 60] }[dir];
-    var w = el('div');
-    w.innerHTML = '<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="The place is ' + dir + '">' +
-      '<circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>' +
-      '<path d="M60 60 L42 26 A38 38 0 0 1 78 26 Z" fill="currentColor" fill-opacity="0.14"/>' +
-      '<circle cx="60" cy="60" r="4" fill="currentColor"/>' +
-      '<line x1="60" y1="60" x2="' + pos[0] + '" y2="' + pos[1] + '" stroke="var(--p)" stroke-width="3"/>' +
-      '<circle cx="' + pos[0] + '" cy="' + pos[1] + '" r="7" fill="var(--p)"/>' +
-      '<text x="60" y="10" text-anchor="middle" font-size="9" fill="currentColor">front</text>' +
-      '<text x="60" y="118" text-anchor="middle" font-size="9" fill="currentColor">behind</text></svg>';
-    return w;
+  // Stop whatever plays and put its poster back.
+  function stop() {
+    run++;
+    Array.prototype.forEach.call(box.querySelectorAll('.moment.on'), function (f) {
+      f.classList.remove('on'); var v = f.querySelector('video'); if (v) { v.pause(); v.load(); }
+    });
   }
+  // Play moment i; with chain, go on to the next one when it ends.
+  function play(i, chain) {
+    var f = box.querySelectorAll('.moment')[i], v = f && f.querySelector('video');
+    stop(); if (!v) return;
+    var mine = run; f.classList.add('on');
+    v.onended = function () { if (mine !== run) return; f.classList.remove('on'); v.load(); if (chain) play(i + 1, true); };
+    var p = v.play(); if (p && p.catch) p.catch(function () { if (mine === run) f.classList.remove('on'); });
+  }
+  function auto() { seen = true; if (!still) play(0, true); }
   function renderTabs() {
     tabs.textContent = '';
     EX.forEach(function (x, i) {
-      var b = el('button', 'tab', x.tab); b.type = 'button'; b.id = 'quiz-tab-' + i; b.setAttribute('role', 'tab');
+      var b = el('button', 'tab ' + x.cls); b.type = 'button'; b.id = 'quiz-tab-' + i; b.setAttribute('role', 'tab');
+      b.appendChild(el('i')); b.appendChild(document.createTextNode(x.tab));
       b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
-      b.addEventListener('click', function () { cur = i; picked = null; shown = false; renderTabs(); render(); });
+      b.addEventListener('click', function () { cur = i; picked = null; shown = false; renderTabs(); render(); auto(); });
       tabs.appendChild(b);
     });
   }
   function render() {
-    var x = EX[cur]; box.textContent = '';
-    box.className = 'quiz ' + ({ 'Instance Identification': 'id', 'Place Tracking': 'pt', 'Direction Estimation': 'de' })[x.task];
-    var k = el('div', 'kicker'); k.appendChild(el('b', null, x.task)); k.appendChild(el('span', null, x.hop)); box.appendChild(k);
-    box.appendChild(el('div', 'seen', x.seen));
-    var ms = el('div', 'moments' + (x.moments.length > 3 ? ' four' : ''));
-    x.moments.forEach(function (m) {
-      var f = el('figure', 'moment'), im = el('img'); im.src = A + m[0]; im.alt = m[2]; im.loading = 'lazy'; f.appendChild(im);
+    var x = EX[cur]; run++; box.textContent = ''; box.className = 'quiz ' + x.cls;
+    var ms = el('div', 'moments');
+    x.moments.forEach(function (m, i) {
+      var f = el('figure', 'moment');
+      if (m[3]) {
+        var b = el('button', 'clip'), v = el('video'); b.type = 'button'; b.id = 'quiz-clip-' + i; b.setAttribute('aria-label', 'Play the clip: ' + m[2]);
+        v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = A + m[0]; v.src = A + m[3];
+        b.appendChild(v); b.addEventListener('click', function () { seen = true; play(i, false); }); f.appendChild(b);
+        b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { seen = true; play(i, false); } });
+        b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && f.classList.contains('on')) stop(); });
+      } else {
+        var im = el('img'); im.src = A + m[0]; im.alt = m[2]; im.loading = 'lazy'; f.appendChild(im);
+      }
       var c = el('figcaption'); c.appendChild(el('b', null, m[1])); c.appendChild(document.createTextNode(m[2])); f.appendChild(c); ms.appendChild(f);
     });
     box.appendChild(ms);
@@ -824,7 +904,7 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
     var os = el('div', 'opts');
     L.split('').forEach(function (c, j) {
       var b = el('button', 'opt ' + x.kind); b.type = 'button'; b.id = 'quiz-opt-' + c;
-      if (x.opts) { var im = el('img'); im.src = A + x.opts[j]; im.alt = 'Option ' + c + (x.labels ? ': ' + x.labels[j] : ''); b.appendChild(im); }
+      if (x.opts) { var im = el('img'); im.src = A + x.opts[j]; im.alt = 'Option ' + c; b.appendChild(im); }
       var t = el('span'); t.appendChild(el('span', 'letter', c)); if (x.labels) t.appendChild(document.createTextNode('  ' + x.labels[j])); b.appendChild(t);
       if (shown) {
         b.disabled = true;
@@ -836,43 +916,35 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
       os.appendChild(b);
     });
     box.appendChild(os);
-    if (!shown) {
-      var a = el('div', 'actions'), s = el('button', null, 'Show answer'); s.type = 'button'; s.id = 'quiz-show';
-      s.addEventListener('click', function () { picked = null; shown = true; render(); });
-      a.appendChild(s); a.appendChild(el('span', null, 'or pick an option above')); box.appendChild(a);
-      return;
-    }
+    var act = el('div', 'actions'), bt = el('button', null, shown ? 'Try again' : 'Show answer'); bt.type = 'button'; bt.id = 'quiz-show';
+    bt.addEventListener('click', function () { picked = null; shown = !shown; render(); });
+    act.appendChild(bt);
+    if (!shown) { box.appendChild(act); return; }
     var r = el('div', 'reveal');
-    var name = x.ans + (x.labels ? ', ' + x.labels[L.indexOf(x.ans)].toLowerCase() : '');
-    if (picked === x.ans) r.appendChild(el('div', 'verdict ok', 'Correct: ' + name + '.'));
-    else if (picked) r.appendChild(el('div', 'verdict no', 'Not this one. The answer is ' + name + '.'));
-    else r.appendChild(el('div', 'verdict', 'The answer is ' + name + '.'));
-    if (x.dial) r.appendChild(dial(x.dial));
-    r.appendChild(el('p', null, x.why));
-    if (x.models) {
-      var tw = el('div', 'tablewrap'), tb = el('table'), hr = el('tr'); hr.appendChild(el('th', null, x.timesLabel || 'Asked at'));
-      x.times.forEach(function (t) { hr.appendChild(el('th', null, t)); }); tb.appendChild(hr);
-      var cr = el('tr'); cr.appendChild(el('td', null, 'Correct answer')); x.correct.forEach(function (c) { cr.appendChild(el('td', null, c)); }); tb.appendChild(cr);
-      x.models.forEach(function (m) {
-        var row = el('tr'); row.appendChild(el('td', null, m[0]));
-        m[1].forEach(function (c, j) {
-          var text = c, good = null;
-          if (Array.isArray(c)) { text = c[0]; good = c[1]; } else { good = c === x.correct[j]; }
-          row.appendChild(el('td', good === null ? null : (good ? 'ok' : 'no'), text + (good === null ? '' : (good ? ' ✓' : ' ×'))));
-        });
-        tb.appendChild(row);
+    var tw = el('div', 'tablewrap'), tb = el('table'), hr = el('tr'); hr.appendChild(el('th', null, x.head));
+    x.cols.forEach(function (t) { hr.appendChild(el('th', null, t)); }); tb.appendChild(hr);
+    var cr = el('tr'); cr.appendChild(el('td', null, 'Correct')); x.correct.forEach(function (c) { cr.appendChild(el('td', null, c)); }); tb.appendChild(cr);
+    x.rows.forEach(function (m) {
+      var row = el('tr'); row.appendChild(el('td', null, m[0]));
+      m[1].forEach(function (c, j) {
+        var text = c, good = null;
+        if (Array.isArray(c)) { text = c[0]; good = c[1]; } else { good = c === x.correct[j]; }
+        row.appendChild(el('td', good === null ? null : (good ? 'ok' : 'no'), text + (good === null ? '' : (good ? ' ✓' : ' ×'))));
       });
-      tw.appendChild(tb); r.appendChild(tw);
-    }
-    var again = el('div', 'actions'), rb = el('button', null, 'Try again'); rb.type = 'button'; rb.id = 'quiz-reset';
-    rb.addEventListener('click', function () { picked = null; shown = false; render(); });
-    again.appendChild(rb); r.appendChild(again);
+      tb.appendChild(row);
+    });
+    tw.appendChild(tb); r.appendChild(tw); r.appendChild(act);
     box.appendChild(r);
   }
   renderTabs(); render();
-  // Links elsewhere on the page can open a given example: <a href="#try" data-quiz="3">
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !seen) auto(); });
+    }, { threshold: 0.3 }).observe(box);
+  }
+  // Links elsewhere on the page open a given card: data-quiz holds its index.
   Array.prototype.forEach.call(document.querySelectorAll('a[data-quiz]'), function (a) {
-    a.addEventListener('click', function () { cur = +a.getAttribute('data-quiz'); picked = null; shown = false; renderTabs(); render(); });
+    a.addEventListener('click', function () { cur = +a.getAttribute('data-quiz'); picked = null; shown = false; renderTabs(); render(); auto(); });
   });
 })();
 
@@ -930,23 +1002,14 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   var root = document.getElementById('build'); if (!root) return;
   var tabs = Array.prototype.slice.call(root.querySelectorAll('.bd-steps button'));
   var panels = Array.prototype.slice.call(root.querySelectorAll('.bd-panel'));
-  var next = document.getElementById('bd-next'), count = document.getElementById('bd-count'), dial = document.getElementById('bd-dial');
+  var next = document.getElementById('bd-next'), count = document.getElementById('bd-count'), key = document.getElementById('bd-key');
   var cur = 0, timer = null, auto = false;
-  if (dial) dial.innerHTML = '<svg viewBox="0 0 132 132" width="132" height="132">' +
-    '<circle cx="66" cy="66" r="58" fill="#FFFFFF" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>' +
-    '<path d="M66 66 L25 25 M66 66 L107 25 M66 66 L25 107 M66 66 L107 107" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"/>' +
-    '<path d="M66 66 L107 25 A58 58 0 0 1 107 107 Z" fill="var(--d)" fill-opacity="0.22"/>' +
-    '<rect x="92" y="55" width="16" height="22" rx="3" fill="var(--p)"/>' +
-    '<circle cx="66" cy="66" r="4.5" fill="currentColor"/>' +
-    '<text x="66" y="22" text-anchor="middle" font-size="10" fill="currentColor">front</text>' +
-    '<text x="66" y="118" text-anchor="middle" font-size="10" fill="currentColor">behind</text>' +
-    '<text x="20" y="69" text-anchor="middle" font-size="10" fill="currentColor">left</text></svg>';
   function go(i) {
     cur = i;
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.classList.toggle('done', k < i); });
     panels.forEach(function (p, k) { p.hidden = k !== i; p.classList.remove('on'); });
     void panels[i].offsetWidth; panels[i].classList.add('on');
-    count.textContent = 'Step ' + (i + 1) + ' of 4'; next.textContent = i === 3 ? 'Back to step 1' : 'Next step';
+    count.textContent = 'Step ' + (i + 1) + ' of 4'; if (key) key.hidden = !(i === 1 || i === 2); next.textContent = i === 3 ? 'Back to step 1' : 'Next step';
   }
   function halt() { if (timer) { clearInterval(timer); timer = null; } }
   tabs.forEach(function (t, k) { t.addEventListener('click', function () { halt(); go(k); }); });
@@ -996,7 +1059,7 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   function grid(svg, x, ticks, y0, y1, fmt) {
     ticks.forEach(function (t) {
       S('line', { x1: x(t), x2: x(t), y1: y0, y2: y1, stroke: LINE, 'stroke-width': 1 }, svg);
-      txt(svg, x(t), y1 + 16, fmt ? fmt(t) : t, { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
+      txt(svg, x(t), y1 + 16, fmt ? fmt(t) : t, { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
     });
   }
   function isProp(m) { return D.prop.indexOf(m) >= 0; }
@@ -1006,8 +1069,8 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
     var svg = frame(el, W, H), x = function (v) { return left + (W - left - right) * v / 100; };
     grid(svg, x, [0, 25, 50, 75, 100], top, bottom);
     S('line', { x1: x(25), x2: x(25), y1: top - 6, y2: bottom, stroke: INK2, 'stroke-width': 1.2, 'stroke-dasharray': '2 3' }, svg);
-    txt(svg, x(25) + 5, top - 10, 'chance', { 'font-size': 11, fill: INK2 });
-    txt(svg, x(50), H - 4, 'Accuracy (ID, PT) or macro recall (DE), %', { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
+    txt(svg, x(25) + 5, top - 10, 'chance', { 'font-size': 12, fill: INK2 });
+    txt(svg, x(50), H - 4, 'Accuracy (ID, PT) or macro recall (DE), %', { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
     [['ID', CI], ['PT', CP], ['DE', CD]].forEach(function (t, r) {
       var y = top + r * rowH + rowH / 2 + 2, seen = {};
       S('circle', { cx: 7, cy: y, r: 5, fill: t[1] }, svg); txt(svg, 18, y + 4.5, t[0], { 'font-size': 13, 'font-weight': 600, fill: INK });
@@ -1019,13 +1082,13 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
       S('line', { x1: x(best), x2: x(h64), y1: y - 17, y2: y - 17, stroke: INK, 'stroke-width': 1.5 }, svg);
       S('line', { x1: x(best), x2: x(best), y1: y - 21, y2: y - 13, stroke: INK, 'stroke-width': 1.5 }, svg);
       S('line', { x1: x(h64), x2: x(h64), y1: y - 21, y2: y - 13, stroke: INK, 'stroke-width': 1.5 }, svg);
-      txt(svg, (x(best) + x(h64)) / 2, y - 23, f1(h64 - best) + ' pts', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: INK });
+      txt(svg, (x(best) + x(h64)) / 2, y - 23, f1(h64 - best) + ' pts', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: INK });
       S('path', { d: diamondPath(x(gem), y, 6.5), fill: BG, stroke: INK, 'stroke-width': 1.8 }, svg); target(svg, x(gem), y, 'Gemini 3.8 Flash · ' + t[0] + ' ' + f1(gem) + '%');
       S('path', { d: diamondPath(x(gpt), y, 6.5), fill: INK, stroke: INK, 'stroke-width': 1.8 }, svg); target(svg, x(gpt), y, 'GPT-6.1 Sol · ' + t[0] + ' ' + f1(gpt) + '%');
       S('path', { d: starPath(x(hfull), y, 8.5), fill: BG, stroke: INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, svg); target(svg, x(hfull), y, 'People, full video · ' + t[0] + ' ' + f1(hfull) + '%');
       S('path', { d: starPath(x(h64), y, 8.5), fill: INK, stroke: INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, svg); target(svg, x(h64), y, 'People, same 64 frames · ' + t[0] + ' ' + f1(h64) + '%');
-      txt(svg, x(best), y + 22, f1(best), { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
-      txt(svg, x(h64), y + 22, f1(h64), { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
+      txt(svg, x(best), y + 22, f1(best), { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
+      txt(svg, x(h64), y + 22, f1(h64), { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
     });
   }
 
@@ -1033,18 +1096,16 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
 
   function drawMove(el) {
     var W = Math.max(300, el.clientWidth), left = 124, right = 18, rowH = 27, top = 6, gap = 10, n = D.order.length, bottom = top + n * rowH + gap, H = bottom + 38;
-    var svg = frame(el, W, H), lo = -50, hi = 20, x = function (v) { return left + (W - left - right) * (v - lo) / (hi - lo); }, yOf = rowsLayout(top, rowH, gap);
+    var svg = frame(el, W, H), lo = -46, hi = 20, x = function (v) { return left + (W - left - right) * (v - lo) / (hi - lo); }, yOf = rowsLayout(top, rowH, gap);
     grid(svg, x, [-40, -20, 0, 20], top, bottom, function (t) { return t > 0 ? '+' + t : t < 0 ? '−' + (-t) : '0'; });
     S('line', { x1: x(0), x2: x(0), y1: top, y2: bottom, stroke: INK2, 'stroke-width': 1.2 }, svg);
-    txt(svg, x(-15), H - 4, 'Later minus earlier accuracy (points)', { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
+    txt(svg, x(-15), H - 4, 'Later minus earlier accuracy (points)', { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
     D.order.forEach(function (m, r) {
       var y = yOf(r), d = D.b[m];
-      txt(svg, left - 12, y + 4, m, { 'text-anchor': 'end', 'font-size': 12, fill: INK });
-      S('line', { x1: x(d.stay[1]), x2: x(d.stay[2]), y1: y, y2: y, stroke: INK2, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-opacity': 0.5 }, svg);
-      S('line', { x1: x(d.move[1]), x2: x(d.move[2]), y1: y, y2: y, stroke: CP, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-opacity': 0.55 }, svg);
+      txt(svg, left - 12, y + 4, m, { 'text-anchor': 'end', 'font-size': 13, fill: INK });
       S('circle', { cx: x(d.stay[0]), cy: y, r: 5, fill: BG, stroke: INK, 'stroke-width': 1.8 }, svg);
       S('circle', { cx: x(d.move[0]), cy: y, r: 5.5, fill: CP, stroke: BG, 'stroke-width': 1.5 }, svg);
-      txt(svg, x(d.move[1]) - 7, y + 4, sgn(d.move[0]), { 'text-anchor': 'end', 'font-size': 11, fill: INK2 });
+      txt(svg, x(d.move[0]) + (d.move[0] < 0 ? -11 : 11), y + 4, sgn(d.move[0]), { 'text-anchor': d.move[0] < 0 ? 'end' : 'start', 'font-size': 12, fill: INK2 });
       target(svg, x(d.stay[0]), y, m + ' · no move: ' + sgn(d.stay[0]) + ' points (95% interval ' + sgn(d.stay[1]) + ' to ' + sgn(d.stay[2]) + ')');
       target(svg, x(d.move[0]), y, m + ' · after a move: ' + sgn(d.move[0]) + ' points (95% interval ' + sgn(d.move[1]) + ' to ' + sgn(d.move[2]) + ')');
     });
@@ -1054,33 +1115,31 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
     var W = Math.max(300, el.clientWidth), left = 124, right = 70, rowH = 27, top = 20, gap = 10, n = D.order.length, bottom = top + n * rowH + gap, H = bottom + 38;
     var svg = frame(el, W, H), x = function (v) { return left + (W - left - right) * v / 100; }, yOf = rowsLayout(top, rowH, gap);
     grid(svg, x, [0, 25, 50, 75, 100], top, bottom);
-    txt(svg, x(50), H - 4, 'Objects with every answer so far correct (%)', { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
-    txt(svg, W - 2, top - 6, 'all three', { 'text-anchor': 'end', 'font-size': 11, fill: INK2 });
+    txt(svg, x(50), H - 4, 'Objects with every answer so far correct (%)', { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
+    txt(svg, W - 2, top - 6, 'all three', { 'text-anchor': 'end', 'font-size': 12, fill: INK2 });
     D.order.forEach(function (m, r) {
       var y = yOf(r), v = D.chain[m];
-      txt(svg, left - 12, y + 4, m, { 'text-anchor': 'end', 'font-size': 12, fill: INK });
+      txt(svg, left - 12, y + 4, m, { 'text-anchor': 'end', 'font-size': 13, fill: INK });
       S('line', { x1: x(v[2]), x2: x(v[0]), y1: y, y2: y, stroke: INK2, 'stroke-width': 2, 'stroke-opacity': 0.35 }, svg);
       [[v[0], CI, 'instance correct'], [v[1], CP, 'instance and place correct'], [v[2], CD, 'all three correct']].forEach(function (p) {
         S('circle', { cx: x(p[0]), cy: y, r: 5.5, fill: p[1], stroke: BG, 'stroke-width': 1.5 }, svg); target(svg, x(p[0]), y, m + ' · ' + p[2] + ': ' + f1(p[0]) + '%');
       });
-      txt(svg, W - 2, y + 4, f1(v[2]) + '%', { 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600, fill: INK });
+      txt(svg, W - 2, y + 4, f1(v[2]) + '%', { 'text-anchor': 'end', 'font-size': 13, 'font-weight': 600, fill: INK });
     });
   }
 
   function drawHistory(el) {
     var W = Math.max(300, el.clientWidth), left = 124, right = 18, rowH = 27, top = 6, gap = 10, n = D.order.length, bottom = top + n * rowH + gap, H = bottom + 38;
-    var svg = frame(el, W, H), lo = -25, hi = 25, x = function (v) { return left + (W - left - right) * (v - lo) / (hi - lo); }, yOf = rowsLayout(top, rowH, gap);
-    grid(svg, x, [-20, -10, 0, 10, 20], top, bottom, function (t) { return t > 0 ? '+' + t : t < 0 ? '−' + (-t) : '0'; });
-    txt(svg, x(0), H - 4, 'Change when history is added (points)', { 'text-anchor': 'middle', 'font-size': 11, fill: INK2 });
+    var svg = frame(el, W, H), lo = -20, hi = 20, x = function (v) { return left + (W - left - right) * (v - lo) / (hi - lo); }, yOf = rowsLayout(top, rowH, gap);
+    grid(svg, x, [-15, -10, -5, 0, 5, 10, 15], top, bottom, function (t) { return t > 0 ? '+' + t : t < 0 ? '−' + (-t) : '0'; });
+    txt(svg, x(0), H - 4, 'Change when history is added (points)', { 'text-anchor': 'middle', 'font-size': 12, fill: INK2 });
     D.order.forEach(function (m, r) {
       var y = yOf(r), d = D.c[m], v = d[0], col = isProp(m) ? INK : CD, x0 = x(0), x1 = x(v), h = 14, rr = 4, dir = v >= 0 ? 1 : -1;
-      txt(svg, left - 12, y + 4, m, { 'text-anchor': 'end', 'font-size': 12, fill: INK });
+      txt(svg, left - 12, y + 4, m, { 'text-anchor': 'end', 'font-size': 13, fill: INK });
       S('path', { d: 'M' + x0 + ' ' + (y - h / 2) + 'L' + (x1 - dir * rr) + ' ' + (y - h / 2) + 'Q' + x1 + ' ' + (y - h / 2) + ' ' + x1 + ' ' + (y - h / 2 + rr) +
         'L' + x1 + ' ' + (y + h / 2 - rr) + 'Q' + x1 + ' ' + (y + h / 2) + ' ' + (x1 - dir * rr) + ' ' + (y + h / 2) + 'L' + x0 + ' ' + (y + h / 2) + 'Z', fill: col }, svg);
-      S('line', { x1: x(d[1]), x2: x(d[2]), y1: y, y2: y, stroke: BG, 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
-      S('line', { x1: x(d[1]), x2: x(d[2]), y1: y, y2: y, stroke: INK2, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, svg);
-      txt(svg, v >= 0 ? x(d[2]) + 7 : x(d[1]) - 7, y + 4, sgn(v), { 'text-anchor': v >= 0 ? 'start' : 'end', 'font-size': 11, fill: INK2 });
-      hit(S('rect', { x: Math.min(x(d[1]), x0), y: y - 12, width: Math.abs(x(v >= 0 ? d[2] : d[1]) - x0) + 2, height: 24, fill: 'transparent' }, svg),
+      txt(svg, v >= 0 ? x1 + 7 : x1 - 7, y + 4, sgn(v), { 'text-anchor': v >= 0 ? 'start' : 'end', 'font-size': 12, fill: INK2 });
+      hit(S('rect', { x: Math.min(x1, x0), y: y - 12, width: Math.abs(x1 - x0) + 2, height: 24, fill: 'transparent' }, svg),
         m + ' · ' + sgn(v) + ' points (95% interval ' + sgn(d[1]) + ' to ' + sgn(d[2]) + ')');
     });
     S('line', { x1: x(0), x2: x(0), y1: top, y2: bottom, stroke: INK2, 'stroke-width': 1.2 }, svg);
@@ -1114,9 +1173,9 @@ details.nums th:first-child, details.nums td:first-child { text-align: left; }
   drawAll();
   legend('legend-human', [[icon('star', INK), 'people, same 64 frames'], [icon('star', BG), 'people, full video'], [icon('dia', INK), 'GPT-6.1 Sol'],
     [icon('dia', BG), 'Gemini 3.8 Flash'], [icon('dot', INK2), 'open-weight model (7 per task)']]);
-  legend('legend-move', [[icon('dot', CP), 'after the object moved'], [icon('ring', INK), 'no move'], [icon('line', INK2), '95% interval']]);
+  legend('legend-move', [[icon('dot', CP), 'after the object moved'], [icon('ring', INK), 'no move']]);
   legend('legend-chain', [[icon('dot', CI), 'instance correct'], [icon('dot', CP), 'instance and place correct'], [icon('dot', CD), 'all three correct']]);
-  legend('legend-history', [[icon('sq', INK), 'proprietary'], [icon('sq', CD), 'open-weight'], [icon('line', INK2), '95% interval']]);
+  legend('legend-history', [[icon('sq', INK), 'proprietary'], [icon('sq', CD), 'open-weight']]);
   var series = ['Human, 64 frames', 'Human, full video'].concat(D.order);
   numbers('chart-human', ['', 'ID', 'PT', 'DE'], series.map(function (m) { return [m.replace('Human', 'People')].concat(D.a[m].map(f1)); }));
   numbers('chart-move', ['Model', 'After a move', 'No move'], D.order.map(function (m) { return [m, sgn(D.b[m].move[0]), sgn(D.b[m].stay[0])]; }));
